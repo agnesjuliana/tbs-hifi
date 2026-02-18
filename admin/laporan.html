@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan & Arsip - TBS Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Laporan & Arsip</h1>
+
+      <!-- Report Generator -->
+      <div class="card mb-6">
+        <h3 class="text-lg font-bold text-slate-800 mb-4">Generate Laporan</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <div class="form-group">
+              <label class="form-label">Jenis Laporan</label>
+              <select class="form-select" id="reportType">
+                <option value="operasional">Laporan Operasional</option>
+                <option value="aset">Laporan Penggunaan Aset</option>
+                <option value="pendapatan">Laporan Pendapatan</option>
+                <option value="kinerja">Laporan Kinerja Pandu</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="form-group">
+                <label class="form-label">Dari Tanggal</label>
+                <input type="date" class="form-input" value="2024-02-01">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sampai Tanggal</label>
+                <input type="date" class="form-input" value="2024-02-07">
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <button class="btn btn-primary" onclick="generateReport()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Generate Preview
+              </button>
+              <button class="btn btn-outline" onclick="exportPDF()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Export PDF
+              </button>
+              <button class="btn btn-outline" onclick="exportExcel()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Export Excel
+              </button>
+            </div>
+          </div>
+          <div class="bg-slate-50 p-6 rounded-lg">
+            <h4 class="font-semibold text-slate-800 mb-3">Ringkasan Data</h4>
+            <div class="space-y-3 text-sm" id="reportSummary">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Total Operasi</span>
+                <span class="font-semibold">148</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Kapal Dipandu</span>
+                <span class="font-semibold">142</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Penggunaan Tugboat</span>
+                <span class="font-semibold">86 kali</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Total Pendapatan</span>
+                <span class="font-semibold text-green-600">Rp 1.245.800.000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Report Preview -->
+      <div class="card" id="reportPreview">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-bold text-slate-800">Preview: Laporan Operasional</h3>
+          <span class="text-sm text-slate-500">Periode: 01 Feb 2024 - 07 Feb 2024</span>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-4 gap-4 mb-6">
+          <div class="bg-sky-50 p-4 rounded-lg border-l-4 border-sky-500">
+            <p class="text-xs text-slate-600 mb-1">Total Operasi</p>
+            <p class="text-2xl font-bold text-slate-800">34</p>
+          </div>
+          <div class="bg-teal-50 p-4 rounded-lg border-l-4 border-teal-500">
+            <p class="text-xs text-slate-600 mb-1">Inbound</p>
+            <p class="text-2xl font-bold text-slate-800">15</p>
+          </div>
+          <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+            <p class="text-xs text-slate-600 mb-1">Outbound</p>
+            <p class="text-2xl font-bold text-slate-800">14</p>
+          </div>
+          <div class="bg-amber-50 p-4 rounded-lg border-l-4 border-amber-500">
+            <p class="text-xs text-slate-600 mb-1">Shifting</p>
+            <p class="text-2xl font-bold text-slate-800">5</p>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Kapal</th>
+                <th>Jenis</th>
+                <th>Pandu</th>
+                <th>Resource</th>
+                <th>Durasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>07 Feb 2024</td>
+                <td class="font-medium">MV Ocean Glory</td>
+                <td>Inbound</td>
+                <td>Kapten Budi</td>
+                <td class="text-xs">TB Samudra 2</td>
+                <td>2.5 jam</td>
+              </tr>
+              <tr>
+                <td>07 Feb 2024</td>
+                <td class="font-medium">MV Pacific Star</td>
+                <td>Outbound</td>
+                <td>Kapten Agus</td>
+                <td class="text-xs">-</td>
+                <td>1.5 jam</td>
+              </tr>
+              <tr>
+                <td>06 Feb 2024</td>
+                <td class="font-medium">MV Eastern Wind</td>
+                <td>Shifting</td>
+                <td>Kapten Rudi</td>
+                <td class="text-xs">TB Samudra 1</td>
+                <td>2 jam</td>
+              </tr>
+              <tr>
+                <td>06 Feb 2024</td>
+                <td class="font-medium">MV Golden Star</td>
+                <td>Inbound</td>
+                <td>Kapten Budi</td>
+                <td class="text-xs">-</td>
+                <td>1.8 jam</td>
+              </tr>
+              <tr>
+                <td>05 Feb 2024</td>
+                <td class="font-medium">MV Sea Dragon</td>
+                <td>Outbound</td>
+                <td>Kapten Agus</td>
+                <td class="text-xs">TB Nusantara 1</td>
+                <td>2.2 jam</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function generateReport() {
+      const reportType = document.getElementById('reportType').value;
+      components.showToast('Laporan berhasil digenerate!', 'success');
+
+      // Update summary based on report type
+      let summaryHTML = '';
+      switch (reportType) {
+        case 'operasional':
+          summaryHTML = `
+            <div class="flex justify-between"><span>Total Operasi</span><span class="font-semibold">148</span></div>
+            <div class="flex justify-between"><span>Kapal Dipandu</span><span class="font-semibold">142</span></div>
+            <div class="flex justify-between"><span>Rata-rata Durasi</span><span class="font-semibold">1.8 jam</span></div>
+          `;
+          break;
+        case 'aset':
+          summaryHTML = `
+            <div class="flex justify-between"><span>Tugboat Aktif</span><span class="font-semibold">5</span></div>
+            <div class="flex justify-between"><span>Penggunaan Total</span><span class="font-semibold">86 kali</span></div>
+            <div class="flex justify-between"><span>Rata-rata per Hari</span><span class="font-semibold">12 kali</span></div>
+          `;
+          break;
+        case 'pendapatan':
+          summaryHTML = `
+            <div class="flex justify-between"><span>Total Pendapatan</span><span class="font-semibold text-green-600">Rp 1.2 M</span></div>
+            <div class="flex justify-between"><span>Invoice Lunas</span><span class="font-semibold">45</span></div>
+            <div class="flex justify-between"><span>Rata-rata per Operasi</span><span class="font-semibold">Rp 8.4 Jt</span></div>
+          `;
+          break;
+        case 'kinerja':
+          summaryHTML = `
+            <div class="flex justify-between"><span>Total Pandu</span><span class="font-semibold">8</span></div>
+            <div class="flex justify-between"><span>Rata-rata Penugasan</span><span class="font-semibold">18 kali</span></div>
+            <div class="flex justify-between"><span>Tingkat Keberhasilan</span><span class="font-semibold text-green-600">100%</span></div>
+          `;
+          break;
+      }
+      document.getElementById('reportSummary').innerHTML = summaryHTML;
+    }
+
+    function exportPDF() {
+      components.showToast('Laporan berhasil diexport ke PDF!', 'success');
+    }
+
+    function exportExcel() {
+      components.showToast('Laporan berhasil diexport ke Excel!', 'success');
+    }
+  </script>
+</body>
+
+</html>

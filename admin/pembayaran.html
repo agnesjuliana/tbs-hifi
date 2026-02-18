@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran - TBS Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Manajemen Pembayaran</h1>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="card border-l-4 border-green-500">
+          <p class="text-sm text-slate-500 font-medium">Total Transaksi Berhasil</p>
+          <h3 class="text-3xl font-bold text-slate-800 mt-2">Rp 125.2 Jt</h3>
+          <p class="text-xs text-green-600 mt-2">↗ 8 transaksi</p>
+        </div>
+        <div class="card border-l-4 border-amber-500">
+          <p class="text-sm text-slate-500 font-medium">Pending</p>
+          <h3 class="text-3xl font-bold text-slate-800 mt-2">Rp 42.5 Jt</h3>
+          <p class="text-xs text-amber-600 mt-2">3 transaksi</p>
+        </div>
+        <div class="card border-l-4 border-red-500">
+          <p class="text-sm text-slate-500 font-medium">Gagal</p>
+          <h3 class="text-3xl font-bold text-slate-800 mt-2">Rp 5.5 Jt</h3>
+          <p class="text-xs text-red-600 mt-2">1 transaksi</p>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="flex gap-3 mb-6">
+        <input type="text" placeholder="🔍 Cari pembayaran..." class="form-input" style="width: 300px;">
+        <select class="form-select" style="width: 200px;">
+          <option value="">Semua Status</option>
+          <option value="Success">Success</option>
+          <option value="Pending">Pending</option>
+          <option value="Failed">Failed</option>
+        </select>
+        <select class="form-select" style="width: 200px;">
+          <option value="">Semua Metode</option>
+          <option value="Transfer Bank">Transfer Bank</option>
+          <option value="Virtual Account">Virtual Account</option>
+          <option value="E-Wallet">E-Wallet</option>
+        </select>
+      </div>
+
+      <!-- Table -->
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref. Payment</th>
+                <th>Invoice</th>
+                <th>Metode</th>
+                <th>Tanggal</th>
+                <th>Jumlah</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="pembayaranTableBody">
+              <tr>
+                <td class="font-medium text-sky-600">PG-20240203-XY123</td>
+                <td>INV/TBS/II/2024/002</td>
+                <td>
+                  <span class="badge badge-info">Transfer Bank</span>
+                </td>
+                <td class="text-slate-600">2024-02-03 10:25</td>
+                <td class="font-semibold">Rp 13.320.000</td>
+                <td><span class="badge badge-success">Success</span></td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 0.375rem 0.75rem;"
+                    onclick="viewPayment('PG-20240203-XY123')">
+                    Detail
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="font-medium text-sky-600">PG-20240205-AB456</td>
+                <td>INV/TBS/II/2024/003</td>
+                <td>
+                  <span class="badge badge-info">Virtual Account</span>
+                </td>
+                <td class="text-slate-600">2024-02-05 14:15</td>
+                <td class="font-semibold">Rp 27.750.000</td>
+                <td><span class="badge badge-warning">Pending</span></td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 0.375rem 0.75rem;">
+                    Detail
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="font-medium text-sky-600">PG-20240206-CD789</td>
+                <td>INV/TBS/II/2024/004</td>
+                <td>
+                  <span class="badge badge-info">E-Wallet</span>
+                </td>
+                <td class="text-slate-600">2024-02-06 09:30</td>
+                <td class="font-semibold">Rp 15.400.000</td>
+                <td><span class="badge badge-success">Success</span></td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 0.375rem 0.75rem;">
+                    Detail
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Detail Modal -->
+  <div id="paymentDetailModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-lg font-bold text-slate-800">Detail Pembayaran</h3>
+        <button data-modal-close="paymentDetailModal" class="text-slate-400 hover:text-slate-600">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="paymentDetailContent">
+        <!-- Will be populated -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="paymentDetailModal">Tutup</button>
+        <button class="btn btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Download Bukti
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function viewPayment(refId) {
+      const payment = mockData.pembayaran.find(p => p.noReferensi === refId);
+      const invoice = mockData.invoices.find(i => i.id === payment.invoiceId);
+
+      document.getElementById('paymentDetailContent').innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+            <div class="flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <div>
+                <p class="font-bold text-green-800">Pembayaran Berhasil</p>
+                <p class="text-sm text-green-600">${payment.tanggalBayar}</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-sm text-slate-500">No. Referensi</p>
+              <p class="font-semibold">${payment.noReferensi}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Invoice</p>
+              <p class="font-semibold">${invoice.noInvoice}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Metode Pembayaran</p>
+              <p class="font-semibold">${payment.metode}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Jumlah</p>
+              <p class="font-semibold text-lg text-green-600">${helpers.formatCurrency(payment.jumlah)}</p>
+            </div>
+            <div class="col-span-2">
+              <p class="text-sm text-slate-500">Status</p>
+              <p><span class="badge badge-success">${payment.status}</span></p>
+            </div>
+          </div>
+          
+          <div class="border-t pt-4">
+            <p class="text-sm text-slate-500 mb-2">Detail Kapal</p>
+            <p class="font-semibold">${invoice.namaKapal}</p>
+            <p class="text-sm text-slate-600">${invoice.agenKapal}</p>
+          </div>
+        </div>
+      `;
+      components.showModal('paymentDetailModal');
+    }
+  </script>
+</body>
+
+</html>

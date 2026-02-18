@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selesaikan Tugas - TBS Kapten</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Selesaikan Tugas</h1>
+
+      <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="card mb-6 bg-gradient-to-r from-green-500 to-emerald-500 text-white">
+          <div class="flex items-center gap-4">
+            <div class="p-4 bg-white/20 rounded-full">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold">Selesaikan Tugas</h2>
+              <p class="text-green-50">Catat waktu selesai dan beri catatan singkat</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task Summary -->
+        <div class="card mb-6">
+          <h3 class="font-semibold text-slate-800 mb-4">Informasi Tugas</h3>
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <p class="text-sm text-slate-500">Kapal</p>
+              <p class="font-semibold text-slate-800" id="vesselName"></p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Layanan</p>
+              <p class="font-semibold text-slate-800" id="serviceType"></p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Waktu Mulai</p>
+              <p class="font-semibold text-green-600" id="startTime"></p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Waktu Sekarang</p>
+              <p class="font-semibold text-sky-600" id="currentTime"></p>
+            </div>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-lg p-4">
+            <div class="flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-sky-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <div>
+                <p class="text-sm text-slate-600">Estimasi Durasi</p>
+                <p class="text-2xl font-bold text-sky-700" id="estimatedDuration">-</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Completion Form -->
+        <div class="card mb-6">
+          <h3 class="font-semibold text-slate-800 mb-4">Pencatatan Waktu</h3>
+
+          <form id="completionForm">
+            <div class="form-group">
+              <label class="form-label">Waktu Selesai *</label>
+              <input type="datetime-local" class="form-input" id="endTime" required>
+              <p class="text-xs text-slate-500 mt-1">Waktu akan terisi otomatis dengan waktu sekarang</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Catatan Singkat (Opsional)</label>
+              <textarea class="form-input" rows="4" id="notes"
+                placeholder="Contoh: Cuaca baik, operasi lancar&#10;atau: Kondisi arus kuat, butuh ekstra waktu manuver"></textarea>
+              <p class="text-xs text-slate-500 mt-1">Beri catatan jika ada hal penting yang perlu dicatat (kondisi
+                cuaca, kendala, dll)</p>
+            </div>
+
+            <!-- Summary Preview -->
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 mb-4">
+              <h4 class="font-semibold text-slate-800 mb-3">Ringkasan Log</h4>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Waktu Mulai</span>
+                  <span class="font-medium text-slate-800" id="summaryStart">-</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Waktu Selesai</span>
+                  <span class="font-medium text-slate-800" id="summaryEnd">-</span>
+                </div>
+                <div class="flex justify-between border-t pt-2">
+                  <span class="text-slate-600 font-semibold">Total Durasi</span>
+                  <span class="font-bold text-green-600 text-lg" id="summaryDuration">-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <a href="dashboard.html" class="btn btn-outline flex-1">Batal</a>
+              <button type="submit" class="btn btn-primary flex-1" style="background: #10B981;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Selesaikan & Simpan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Get task ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const taskId = urlParams.get('id');
+
+    if (!taskId) {
+      window.location.href = 'dashboard.html';
+    }
+
+    // Find task
+    const task = mockData.kaptenTasks.find(t => t.id === taskId);
+    if (!task || task.status !== 'In Progress') {
+      window.location.href = 'dashboard.html';
+    }
+
+    // Populate task info
+    document.getElementById('vesselName').textContent = task.vesselName;
+    document.getElementById('serviceType').textContent = task.serviceType;
+    document.getElementById('startTime').textContent = helpers.formatDate(task.startedAt);
+
+    // Set current time
+    function updateCurrentTime() {
+      const now = new Date();
+      document.getElementById('currentTime').textContent = now.toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+
+      // Calculate estimated duration
+      const start = new Date(task.startedAt);
+      const durationMs = now - start;
+      const hours = Math.floor(durationMs / (1000 * 60 * 60));
+      const minutes = Math.floor((durationMs % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById('estimatedDuration').textContent = `${hours} jam ${minutes} menit`;
+
+      // Update summary
+      document.getElementById('summaryStart').textContent = helpers.formatDate(task.startedAt);
+    }
+
+    updateCurrentTime();
+    setInterval(updateCurrentTime, 1000);
+
+    // Set default end time to now
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('endTime').value = `${year}-${month}-${day}T${hours}:${minutes}`;
+
+    // Update summary when end time changes
+    document.getElementById('endTime').addEventListener('change', function () {
+      const endTime = new Date(this.value);
+      document.getElementById('summaryEnd').textContent = helpers.formatDate(endTime);
+
+      // Calculate duration
+      const start = new Date(task.startedAt);
+      const durationMs = endTime - start;
+      const hours = Math.floor(durationMs / (1000 * 60 * 60));
+      const minutes = Math.floor((durationMs % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById('summaryDuration').textContent = `${hours} jam ${minutes} menit`;
+    });
+
+    // Trigger initial update
+    document.getElementById('endTime').dispatchEvent(new Event('change'));
+
+    // Handle form submission
+    document.getElementById('completionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const endTime = document.getElementById('endTime').value;
+      const notes = document.getElementById('notes').value;
+
+      // Simulate save
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner" style="width: 20px; height: 20px; border-width: 2px;"></span> Menyimpan...';
+
+      setTimeout(() => {
+        components.showToast('Tugas berhasil diselesaikan! Log waktu tersimpan.', 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1000);
+      }, 1000);
+    });
+  </script>
+</body>
+
+</html>

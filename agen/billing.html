@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing - TBS Agen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Billing</h1>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="card border-l-4 border-red-500">
+          <p class="text-sm text-slate-500 mb-1">Belum Dibayar</p>
+          <p class="text-3xl font-bold text-red-600 mb-2">Rp 27.75 Jt</p>
+          <p class="text-xs text-slate-500">1 invoice</p>
+        </div>
+        <div class="card border-l-4 border-green-500">
+          <p class="text-sm text-slate-500 mb-1">Sudah Dibayar</p>
+          <p class="text-3xl font-bold text-green-600 mb-2">Rp 13.32 Jt</p>
+          <p class="text-xs text-slate-500">1 invoice</p>
+        </div>
+        <div class="card border-l-4 border-slate-500">
+          <p class="text-sm text-slate-500 mb-1">Total Billing</p>
+          <p class="text-3xl font-bold text-slate-800 mb-2">Rp 41.07 Jt</p>
+          <p class="text-xs text-slate-500">Bulan ini</p>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex gap-3 mb-6">
+        <input type="text" placeholder="🔍 Cari invoice..." class="form-input" style="width: 300px;">
+        <select class="form-select" style="width: 200px;">
+          <option value="">Semua Status</option>
+          <option value="Belum Dibayar">Belum Dibayar</option>
+          <option value="Sudah Dibayar">Sudah Dibayar</option>
+        </select>
+      </div>
+
+      <!-- Invoices Table -->
+      <div class="card">
+        <h3 class="text-lg font-bold text-slate-800 mb-4">Daftar Invoice</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>No. Invoice</th>
+                <th>Tanggal</th>
+                <th>Kapal</th>
+                <th>Total</th>
+                <th>Jatuh Tempo</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="invoicesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invoice Detail Modal -->
+  <div id="invoiceModal" class="modal-overlay hidden">
+    <div class="modal" style="max-width: 700px;">
+      <div class="modal-header">
+        <h3 class="text-lg font-bold">Detail Invoice</h3>
+        <button data-modal-close="invoiceModal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="invoiceContent"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="invoiceModal">Tutup</button>
+        <button class="btn btn-outline">Download PDF</button>
+        <button class="btn btn-primary" id="payButton">Bayar Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="paymentModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-lg font-bold">Pembayaran</h3>
+        <button data-modal-close="paymentModal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="bg-slate-50 p-4 rounded-lg mb-4">
+          <p class="text-sm text-slate-600">Total Pembayaran</p>
+          <p class="text-2xl font-bold text-slate-800" id="paymentAmount">Rp 0</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Metode Pembayaran</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="paymentMethod" value="bank" class="form-radio" checked>
+              <div>
+                <p class="font-medium text-sm">Transfer Bank</p>
+                <p class="text-xs text-slate-500">BCA, Mandiri, BNI</p>
+              </div>
+            </label>
+            <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="paymentMethod" value="va" class="form-radio">
+              <div>
+                <p class="font-medium text-sm">Virtual Account</p>
+                <p class="text-xs text-slate-500">Otomatis</p>
+              </div>
+            </label>
+            <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="paymentMethod" value="ewallet" class="form-radio">
+              <div>
+                <p class="font-medium text-sm">E-Wallet</p>
+                <p class="text-xs text-slate-500">OVO, GoPay, DANA</p>
+              </div>
+            </label>
+            <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="paymentMethod" value="card" class="form-radio">
+              <div>
+                <p class="font-medium text-sm">Credit Card</p>
+                <p class="text-xs text-slate-500">Visa, Mastercard</p>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="paymentModal">Batal</button>
+        <button class="btn btn-primary" onclick="processPayment()">Proses Pembayaran</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    let currentInvoice = null;
+
+    function populateInvoices() {
+      const tbody = document.getElementById('invoicesTable');
+      tbody.innerHTML = mockData.agenInvoices.map(inv => `
+        <tr>
+          <td class="font-medium text-indigo-600">${inv.noInvoice}</td>
+          <td class="text-sm">${helpers.formatDate(inv.tanggal)}</td>
+          <td class="font-medium">${inv.namaKapal}</td>
+          <td class="font-semibold text-slate-800">${helpers.formatCurrency(inv.total)}</td>
+          <td class="text-sm ${new Date(inv.jatuhTempo) < new Date() && inv.status === 'Belum Dibayar' ? 'text-red-600 font-medium' : ''}">${helpers.formatDate(inv.jatuhTempo)}</td>
+          <td><span class="badge ${helpers.getStatusBadge(inv.status)}">${inv.status}</span></td>
+          <td>
+            <div class="flex gap-2">
+              <button class="btn btn-outline" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;" onclick="showInvoice('${inv.id}')">
+                Detail
+              </button>
+              ${inv.status === 'Belum Dibayar' ? `
+                <button class="btn btn-primary" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;" onclick="payInvoice('${inv.id}')">
+                  Bayar
+                </button>
+              ` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function showInvoice(id) {
+      currentInvoice = mockData.agenInvoices.find(i => i.id === id);
+      const content = document.getElementById('invoiceContent');
+
+      content.innerHTML = `
+        <div class="border-b pb-4 mb-4">
+          <h4 class="text-xl font-bold text-slate-800">${currentInvoice.noInvoice}</h4>
+          <p class="text-sm text-slate-600">Tanggal: ${helpers.formatDate(currentInvoice.tanggal)}</p>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <p class="text-sm text-slate-500">Kapal</p>
+            <p class="font-medium">${currentInvoice.namaKapal}</p>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">Booking ID</p>
+            <p class="font-medium">${currentInvoice.bookingId}</p>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">Jatuh Tempo</p>
+            <p class="font-medium">${helpers.formatDate(currentInvoice.jatuhTempo)}</p>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">Status</p>
+            <p><span class="badge ${helpers.getStatusBadge(currentInvoice.status)}">${currentInvoice.status}</span></p>
+          </div>
+        </div>
+
+        <div class="border-t border-b py-4 mb-4">
+          <h5 class="font-semibold text-slate-800 mb-3">Rincian Layanan</h5>
+          ${currentInvoice.layanan.map(l => `
+            <div class="flex justify-between mb-2">
+              <span class="text-slate-700">${l}</span>
+            </div>
+          `).join('')}
+          <div class="flex justify-between text-slate-600 mt-4">
+            <span>Subtotal</span>
+            <span class="font-medium">${helpers.formatCurrency(currentInvoice.subtotal)}</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>PPN 11%</span>
+            <span class="font-medium">${helpers.formatCurrency(currentInvoice.pajak)}</span>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <span class="text-lg font-bold text-slate-800">Total</span>
+          <span class="text-2xl font-bold text-indigo-600">${helpers.formatCurrency(currentInvoice.total)}</span>
+        </div>
+      `;
+
+      document.getElementById('payButton').style.display = currentInvoice.status === 'Belum Dibayar' ? 'inline-flex' : 'none';
+      components.showModal('invoiceModal');
+    }
+
+    function payInvoice(id) {
+      currentInvoice = mockData.agenInvoices.find(i => i.id === id);
+      document.getElementById('paymentAmount').textContent = helpers.formatCurrency(currentInvoice.total);
+      components.hideModal('invoiceModal');
+      components.showModal('paymentModal');
+    }
+
+    document.getElementById('payButton').addEventListener('click', () => {
+      payInvoice(currentInvoice.id);
+    });
+
+    function processPayment() {
+      components.hideModal('paymentModal');
+      components.showToast('Pembayaran berhasil diproses! Menunggu konfirmasi.', 'success');
+      setTimeout(() => populateInvoices(), 500);
+    }
+
+    populateInvoices();
+  </script>
+</body>
+
+</html>

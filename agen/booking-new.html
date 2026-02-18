@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Booking - TBS Agen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Buat Pemesanan Baru</h1>
+
+      <div class="card max-w-4xl mx-auto">
+        <h2 class="text-2xl font-bold text-slate-800 mb-6">Form Pemesanan Layanan</h2>
+
+        <form id="bookingForm">
+          <!-- Step 1: Pilih/Add Vessel -->
+          <div class="mb-8">
+            <h3 class="text-lg font-semibold text-slate-800 mb-4">1. Informasi Kapal</h3>
+
+            <div class="form-group">
+              <label class="form-label">Pilih Kapal</label>
+              <select class="form-select" id="vesselSelect" onchange="handleVesselSelection()">
+                <option value="">-- Pilih dari kapal tersimpan --</option>
+                <option value="new">+ Tambah Kapal Baru</option>
+              </select>
+            </div>
+
+            <!-- New Vessel Form (hidden by default) -->
+            <div id="newVesselForm" class="hidden mt-4 p-4 bg-slate-50 rounded-lg">
+              <div class="flex items-center gap-2 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-indigo-600" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+                <h4 class="font-semibold text-slate-800">Data Kapal Baru</h4>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="form-group">
+                  <label class="form-label">Nama Kapal *</label>
+                  <input type="text" class="form-input" id="vesselName" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">IMO/MMSI</label>
+                  <input type="text" class="form-input" id="vesselImo">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">GT (Gross Tonnage) *</label>
+                  <input type="number" class="form-input" id="vesselGt" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">LOA (Length Overall)</label>
+                  <input type="number" class="form-input" id="vesselLoa">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Draft</label>
+                  <input type="number" step="0.1" class="form-input" id="vesselDraft">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bendera *</label>
+                  <input type="text" class="form-input" id="vesselFlag" required>
+                </div>
+                <div class="form-group col-span-2">
+                  <label class="form-label">Jenis Kapal</label>
+                  <select class="form-select" id="vesselType">
+                    <option value="Container">Container</option>
+                    <option value="Bulk Carrier">Bulk Carrier</option>
+                    <option value="Tanker">Tanker</option>
+                    <option value="General Cargo">General Cargo</option>
+                    <option value="Other">Lainnya</option>
+                  </select>
+                </div>
+                <div class="col-span-2">
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" id="saveVessel" class="form-checkbox">
+                    <span class="text-sm text-slate-700">Simpan kapal ini untuk pemesanan selanjutnya</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Service Details -->
+          <div class="mb-8">
+            <h3 class="text-lg font-semibold text-slate-800 mb-4">2. Detail Layanan</h3>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="form-group col-span-2">
+                <label class="form-label">Jenis Layanan *</label>
+                <div class="flex gap-4">
+                  <label class="flex items-center gap-2 cursor-pointer p-3 border rounded-lg hover:bg-slate-50 flex-1">
+                    <input type="radio" name="serviceType" value="Pemanduan" class="form-radio" checked
+                      onchange="toggleTugboatSection()">
+                    <div>
+                      <p class="font-medium">Pemanduan Saja</p>
+                      <p class="text-xs text-slate-500">Jasa pandu kapal</p>
+                    </div>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer p-3 border rounded-lg hover:bg-slate-50 flex-1">
+                    <input type="radio" name="serviceType" value="Pemanduan + Penundaan" class="form-radio"
+                      onchange="toggleTugboatSection()">
+                    <div>
+                      <p class="font-medium">Pemanduan + Penundaan</p>
+                      <p class="text-xs text-slate-500">Termasuk tugboat</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Jenis Pergerakan *</label>
+                <select class="form-select" required>
+                  <option value="Inbound">Inbound (Masuk)</option>
+                  <option value="Outbound">Outbound (Keluar)</option>
+                  <option value="Shifting">Shifting (Pindah Dermaga)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">ETA/ETD *</label>
+                <input type="datetime-local" class="form-input" required>
+              </div>
+
+              <div class="form-group col-span-2">
+                <label class=" form-label">Lokasi (Opsional)</label>
+                <input type="text" class="form-input" placeholder="Contoh: Dermaga 3 → Dermaga 5">
+              </div>
+
+              <div class="form-group col-span-2">
+                <label class="form-label">Catatan Agen</label>
+                <textarea class="form-input" rows="3"
+                  placeholder="Informasi tambahan atau permintaan khusus"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Tugboat Requirements (conditional) -->
+          <div id="tugboatSection" class="hidden mb-8">
+            <h3 class="text-lg font-semibold text-slate-800 mb-4">3. Kebutuhan Penundaan</h3>
+
+            <div class="form-group">
+              <label class="form-label">Kebutuhan Tugboat</label>
+              <div class="flex gap-4">
+                <label class="flex items-center gap-2">
+                  <input type="radio" name="tugboatType" value="auto" class="form-radio" checked>
+                  <span>Auto (ditentukan admin)</span>
+                </label>
+                <label class="flex items-center gap-2">
+                  <input type="radio" name="tugboatType" value="manual" class="form-radio">
+                  <span>Manual request</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Catatan Penundaan</label>
+              <textarea class="form-input" rows="2" placeholder="Contoh: Manuver khusus, kondisi cuaca, dll"></textarea>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="flex justify-end gap-3 pt-4 border-t">
+            <a href="booking-list.html" class="btn btn-outline">Batal</a>
+            <button type="submit" class="btn btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Submit Pemesanan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Populate vessel select
+    const vesselSelect = document.getElementById('vesselSelect');
+    const savedVessels = mockData.agenVessels.filter(v => v.status === 'Saved');
+
+    savedVessels.forEach(vessel => {
+      const option = document.createElement('option');
+      option.value = vessel.id;
+      option.textContent = `${vessel.name} (GT: ${vessel.gt})`;
+      vesselSelect.insertBefore(option, vesselSelect.lastElementChild);
+    });
+
+    function handleVesselSelection() {
+      const select = document.getElementById('vesselSelect');
+      const newVesselForm = document.getElementById('newVesselForm');
+
+      if (select.value === 'new') {
+        newVesselForm.classList.remove('hidden');
+      } else {
+        newVesselForm.classList.add('hidden');
+      }
+    }
+
+    function toggleTugboatSection() {
+      const serviceType = document.querySelector('input[name="serviceType"]:checked').value;
+      const tugboatSection = document.getElementById('tugboatSection');
+
+      if (serviceType === 'Pemanduan + Penundaan') {
+        tugboatSection.classList.remove('hidden');
+      } else {
+        tugboatSection.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      components.showToast('Pemesanan berhasil disubmit! Menunggu verifikasi admin.', 'success');
+      setTimeout(() => {
+        window.location.href = 'booking-list.html';
+      }, 1500);
+    });
+  </script>
+</body>
+
+</html>

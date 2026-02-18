@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking - TBS Agen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Tracking & Riwayat Layanan</h1>
+
+      <!-- Active Operations -->
+      <div class="mb-6">
+        <h2 class="text-xl font-bold text-slate-800 mb-4">Operasi Aktif</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="activeOperations"></div>
+      </div>
+
+      <!-- Service History -->
+      <div class="card">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-bold text-slate-800">Riwayat Layanan</h3>
+          <div class="flex gap-3">
+            <input type="date" class="form-input" style="width: 160px;">
+            <select class="form-select" style="width: 180px;">
+              <option value="">Semua Kapal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Booking</th>
+                <th>Kapal</th>
+                <th>Layanan</th>
+                <th>Tanggal</th>
+                <th>Pandu</th>
+                <th>Durasi</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="historyTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline Modal -->
+  <div id="timelineModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-lg font-bold">Timeline Operasi</h3>
+        <button data-modal-close="timelineModal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="timelineContent"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="timelineModal">Tutup</button>
+        <button class="btn btn-primary">Download Report</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function populateActiveOperations() {
+      const container = document.getElementById('activeOperations');
+      const active = mockData.agenBookings.filter(b => b.status === 'Scheduled' || b.status === 'Approved');
+
+      if (active.length === 0) {
+        container.innerHTML = '<p class="text-slate-500 col-span-2">Tidak ada operasi aktif saat ini.</p>';
+        return;
+      }
+
+      container.innerHTML = active.map(booking => `
+        <div class="card border-l-4 border-sky-500">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h4 class="font-bold text-slate-800">${booking.vesselName}</h4>
+              <p class="text-sm text-slate-600">${booking.id}</p>
+            </div>
+            <span class="badge ${helpers.getStatusBadge(booking.status)}">${booking.status}</span>
+          </div>
+          <div class="space-y-2 text-sm mb-4">
+            <p class="text-slate-600">${booking.serviceType} • ${booking.movementType}</p>
+            <p class="text-slate-600">📅 ${helpers.formatDate(booking.eta || booking.etd)}</p>
+            ${booking.pilotAssigned ? `<p class="text-slate-600">👨‍✈️ ${booking.pilotAssigned}</p>` : ''}
+            ${booking.tugboatAssigned ? `<p class="text-slate-600">🚢 ${booking.tugboatAssigned}</p>` : ''}
+          </div>
+          ${booking.status === 'Scheduled' ? `
+          <div class="mb-3">
+            <div class="flex justify-between text-xs text-slate-600 mb-1">
+              <span>Progress</span>
+              <span>75%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 75%;"></div>
+            </div>
+          </div>
+          ` : ''}
+          <button class="btn btn-outline w-full" style="font-size: 0.875rem; padding: 0.5rem;" onclick="showTimeline('${booking.id}')">
+            Lihat Timeline
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function populateHistory() {
+      const tbody = document.getElementById('historyTable');
+      const completed = mockData.agenBookings.filter(b => b.status === 'Completed');
+
+      tbody.innerHTML = completed.map(booking => `
+        <tr>
+          <td class="font-medium text-indigo-600">${booking.id}</td>
+          <td class="font-medium">${booking.vesselName}</td>
+          <td class="text-sm">${booking.serviceType}</td>
+          <td class="text-sm">${helpers.formatDate(booking.completedDate || booking.createdDate)}</td>
+          <td class="text-sm">${booking.pilotAssigned}</td>
+          <td class="text-sm">2.5 jam</td>
+          <td><span class="badge ${helpers.getStatusBadge(booking.status)}">${booking.status}</span></td>
+          <td>
+            <button class="btn btn-outline" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;" onclick="showTimeline('${booking.id}')">
+              Timeline
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function showTimeline(id) {
+      const booking = mockData.agenBookings.find(b => b.id === id);
+      const content = document.getElementById('timelineContent');
+
+      const timeline = [
+        { date: booking.createdDate, title: 'Booking Submitted', desc: 'Permohonan diajukan oleh agen', icon: '📝', status: 'complete' },
+        { date: booking.approvedDate, title: 'Approved by Admin', desc: 'Permohonan disetujui', icon: '✅', status: 'complete' },
+        { date: booking.eta || booking.etd, title: 'Pilot Assigned', desc: `Pandu ditugaskan: ${booking.pilotAssigned}`, icon: '👨‍✈️', status: booking.status === 'Completed' ? 'complete' : 'active' },
+        { date: booking.completedDate, title: 'Service Completed', desc: 'Layanan selesai', icon: '🏁', status: booking.status === 'Completed' ? 'complete' : 'pending' }
+      ];
+
+      content.innerHTML = `
+        <div class="space-y-6">
+          <div class="bg-slate-50 p-4 rounded-lg">
+            <h4 class="font-semibold text-slate-800">${booking.vesselName}</h4>
+            <p class="text-sm text-slate-600">${booking.id}</p>
+          </div>
+          <div class="space-y-4">
+            ${timeline.map((item, idx) => item.date ? `
+              <div class="flex gap-4">
+                <div class="flex flex-col items-center">
+                  <div class="w-8 h-8 rounded-full flex items-center justify-center text-lg ${item.status === 'complete' ? 'bg-green-100' :
+          item.status === 'active' ? 'bg-sky-100' : 'bg-slate-100'
+        }">
+                    ${item.icon}
+                  </div>
+                  ${idx < timeline.filter(t => t.date).length - 1 ? '<div class="w-0.5 h-12 bg-slate-200"></div>' : ''}
+                </div>
+                <div class="flex-1 pb-4">
+                  <p class="font-semibold text-slate-800">${item.title}</p>
+                  <p class="text-sm text-slate-600">${item.desc}</p>
+                  <p class="text-xs text-slate-500 mt-1">${helpers.formatDate(item.date)}</p>
+                </div>
+              </div>
+            ` : '').join('')}
+          </div>
+        </div>
+      `;
+
+      components.showModal('timelineModal');
+    }
+
+    populateActiveOperations();
+    populateHistory();
+  </script>
+</body>
+
+</html>

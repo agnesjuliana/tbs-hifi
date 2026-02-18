@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Tugas - TBS Kapten</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Dashboard Tugas</h1>
+
+      <!-- Welcome Section -->
+      <div class="card mb-6 bg-gradient-to-r from-sky-500 to-teal-500 text-white">
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="text-2xl font-bold mb-2">Selamat Datang, Kapten! 👨‍✈️</h2>
+            <p class="text-sky-50" id="currentDateTime"></p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-sky-100">Tugas Hari Ini</p>
+            <p class="text-4xl font-bold" id="todayTaskCount">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="card border-l-4 border-amber-500">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-amber-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Ditugaskan</p>
+              <p class="text-2xl font-bold text-slate-800" id="assignedCount">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="card border-l-4 border-sky-500">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-sky-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-sky-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Sedang Berjalan</p>
+              <p class="text-2xl font-bold text-slate-800" id="inProgressCount">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="card border-l-4 border-green-500">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-green-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Selesai Hari Ini</p>
+              <p class="text-2xl font-bold text-slate-800" id="completedTodayCount">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Tasks -->
+      <div class="card mb-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-bold text-slate-800">Tugas Aktif</h3>
+          <a href="history.html" class="text-sm text-sky-600 hover:text-sky-700 font-medium">Lihat Riwayat →</a>
+        </div>
+
+        <div class="space-y-4" id="activeTasksList"></div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card">
+          <h4 class="font-semibold text-slate-800 mb-3">Statistik Minggu Ini</h4>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-slate-600">Total Tugas Selesai</span>
+              <span class="font-semibold text-slate-800">12</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Total Jam Operasi</span>
+              <span class="font-semibold text-slate-800">28.5 jam</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Rata-rata Durasi</span>
+              <span class="font-semibold text-slate-800">2.4 jam</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h4 class="font-semibold text-slate-800 mb-3">Tugas Mendatang</h4>
+          <div class="space-y-3" id="upcomingTasksList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Update current date/time
+    function updateDateTime() {
+      const now = new Date();
+      const options = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      };
+      document.getElementById('currentDateTime').textContent = now.toLocaleDateString('id-ID', options);
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 60000);
+
+    // Populate task stats
+    function updateStats() {
+      const tasks = mockData.kaptenTasks;
+      const today = new Date().toDateString();
+
+      const assigned = tasks.filter(t => t.status === 'Assigned').length;
+      const inProgress = tasks.filter(t => t.status === 'In Progress').length;
+      const completedToday = tasks.filter(t => t.status === 'Completed' && new Date(t.completedAt).toDateString() === today).length;
+      const todayTasks = tasks.filter(t => {
+        const taskDate = new Date(t.scheduledTime).toDateString();
+        return taskDate === today && t.status !== 'Completed';
+      }).length;
+
+      document.getElementById('assignedCount').textContent = assigned;
+      document.getElementById('inProgressCount').textContent = inProgress;
+      document.getElementById('completedTodayCount').textContent = completedToday;
+      document.getElementById('todayTaskCount').textContent = todayTasks;
+    }
+
+    // Populate active tasks
+    function populateActiveTasks() {
+      const container = document.getElementById('activeTasksList');
+      const activeTasks = mockData.kaptenTasks.filter(t => t.status !== 'Completed');
+
+      if (activeTasks.length === 0) {
+        container.innerHTML = '<p class="text-slate-500 text-center py-4">Tidak ada tugas aktif saat ini</p>';
+        return;
+      }
+
+      container.innerHTML = activeTasks.map(task => `
+        <div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+          <div class="flex justify-between items-start mb-3">
+            <div class="flex-1">
+              <h4 class="font-bold text-slate-800 text-lg">${task.vesselName}</h4>
+              <p class="text-sm text-slate-600">${task.serviceType} • ${task.movementType}</p>
+            </div>
+            <span class="badge ${helpers.getStatusBadge(task.status)}">${task.status}</span>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-3 mb-3 text-sm">
+            <div>
+              <p class="text-slate-500">Jadwal</p>
+              <p class="font-medium text-slate-800">📅 ${helpers.formatDate(task.scheduledTime)}</p>
+            </div>
+            ${task.tugboatAssigned ? `
+            <div>
+              <p class="text-slate-500">Tugboat</p>
+              <p class="font-medium text-slate-800">🚢 ${task.tugboatAssigned}</p>
+            </div>
+            ` : ''}
+          </div>
+
+          <div class="flex gap-2">
+            ${task.status === 'Assigned' ? `
+              <button class="btn btn-primary flex-1" onclick="startTask('${task.id}')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Mulai Tugas
+              </button>
+            ` : task.status === 'In Progress' ? `
+              <button class="btn btn-primary flex-1" style="background: #10B981;" onclick="completeTask('${task.id}')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Selesaikan Tugas
+              </button>
+            ` : ''}
+            <a href="detail.html?id=${task.id}" class="btn btn-outline flex-1">
+              Detail
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Populate upcoming tasks
+    function populateUpcomingTasks() {
+      const container = document.getElementById('upcomingTasksList');
+      const upcoming = mockData.kaptenTasks
+        .filter(t => t.status === 'Assigned' && new Date(t.scheduledTime) > new Date())
+        .slice(0, 3);
+
+      container.innerHTML = upcoming.map(task => `
+        <div class="flex justify-between items-center text-sm">
+          <div>
+            <p class="font-medium text-slate-800">${task.vesselName}</p>
+            <p class="text-xs text-slate-500">${helpers.formatDate(task.scheduledTime)}</p>
+          </div>
+          <span class="text-xs text-slate-600">${task.serviceType}</span>
+        </div>
+      `).join('') || '<p class="text-slate-500 text-sm">Tidak ada tugas mendatang</p>';
+    }
+
+    function startTask(id) {
+      app.confirm('Mulai tugas sekarang?', () => {
+        components.showToast('Tugas dimulai! Waktu tercatat.', 'success');
+        setTimeout(() => location.reload(), 1000);
+      });
+    }
+
+    function completeTask(id) {
+      window.location.href = `complete.html?id=${id}`;
+    }
+
+    updateStats();
+    populateActiveTasks();
+    populateUpcomingTasks();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Booking - TBS Agen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Pemesanan Layanan</h1>
+
+      <!-- Header Actions -->
+      <div class="flex justify-between items-center mb-6">
+        <div class="flex gap-3">
+          <input type="text" placeholder="🔍 Cari booking atau kapal..." class="form-input" style="width: 300px;">
+          <select class="form-select" style="width: 200px;">
+            <option value="">Semua Status</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Approved">Approved</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+        <a href="booking-new.html" class="btn btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Buat Booking Baru
+        </a>
+      </div>
+
+      <!-- Bookings Table -->
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Booking</th>
+                <th>Kapal</th>
+                <th>Layanan</th>
+                <th>Pergerakan</th>
+                <th>Tanggal</th>
+                <th>Pandu</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="modal-overlay hidden">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 class="text-lg font-bold">Detail Booking</h3>
+        <button data-modal-close="detailModal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="detailContent"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="detailModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function populateBookings() {
+      const tbody = document.getElementById('bookingsTable');
+      tbody.innerHTML = mockData.agenBookings.map(booking => `
+        <tr>
+          <td class="font-medium text-indigo-600">${booking.id}</td>
+          <td class="font-medium">${booking.vesselName}</td>
+          <td class="text-sm">${booking.serviceType}</td>
+          <td class="text-sm">${booking.movementType}</td>
+          <td class="text-sm">${helpers.formatDate(booking.eta || booking.etd)}</td>
+          <td class="text-sm">${booking.pilotAssigned || '<span class="text-slate-400">-</span>'}</td>
+          <td><span class="badge ${helpers.getStatusBadge(booking.status)}">${booking.status}</span></td>
+          <td>
+            <button class="btn btn-outline" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;" onclick="showDetail('${booking.id}')">
+              Detail
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function showDetail(id) {
+      const booking = mockData.agenBookings.find(b => b.id === id);
+      const content = document.getElementById('detailContent');
+
+      content.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <p class="text-sm text-slate-500">ID Booking</p>
+            <p class="font-semibold text-lg">${booking.id}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-sm text-slate-500">Kapal</p>
+              <p class="font-medium">${booking.vesselName}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Status</p>
+              <p><span class="badge ${helpers.getStatusBadge(booking.status)}">${booking.status}</span></p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Jenis Layanan</p>
+              <p class="font-medium">${booking.serviceType}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Pergerakan</p>
+              <p class="font-medium">${booking.movementType}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">ETA/ETD</p>
+              <p class="font-medium">${helpers.formatDate(booking.eta || booking.etd)}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Pandu Ditugaskan</p>
+              <p class="font-medium">${booking.pilotAssigned || '-'}</p>
+            </div>
+            ${booking.tugboatAssigned ? `
+            <div>
+              <p class="text-sm text-slate-500">Tugboat</p>
+              <p class="font-medium">${booking.tugboatAssigned}</p>
+            </div>
+            ` : ''}
+            <div class="col-span-2">    <p class="text-sm text-slate-500">Tanggal Dibuat</p>
+              <p class="font-medium">${helpers.formatDate(booking.createdDate)}</p>
+            </div>
+            ${booking.notes ? `
+            <div class="col-span-2">
+              <p class="text-sm text-slate-500">Catatan</p>
+              <p class="text-slate-700">${booking.notes}</p>
+            </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      components.showModal('detailModal');
+    }
+
+    populateBookings();
+  </script>
+</body>
+
+</html>

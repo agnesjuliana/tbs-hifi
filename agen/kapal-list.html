@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Kapal - TBS Agen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Manajemen Kapal</h1>
+
+      <!-- Tabs -->
+      <div class="mb-6">
+        <div class="border-b border-slate-200">
+          <nav class="flex gap-8">
+            <button onclick="switchTab('saved')" id="tab-saved"
+              class="py-3 px-1 border-b-2 border-indigo-500 font-medium text-indigo-600">
+              Kapal Tersimpan
+            </button>
+            <button onclick="switchTab('temporary')" id="tab-temporary"
+              class="py-3 px-1 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-700 hover:border-slate-300">
+              Kapal Riwayat/Temporer
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Saved Vessels Tab -->
+      <div id="content-saved">
+        <div class="flex justify-between items-center mb-6">
+          <input type="text" placeholder="🔍 Cari kapal..." class="form-input" style="width: 300px;">
+          <button class="btn btn-primary" onclick="components.showModal('addVesselModal')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Tambah Kapal
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="savedVessels"></div>
+      </div>
+
+      <!-- Temporary Vessels Tab -->
+      <div id="content-temporary" class="hidden">
+        <div class="mb-6">
+          <p class="text-slate-600">Kapal yang pernah digunakan dalam booking namun belum disimpan.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="temporaryVessels"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Vessel Modal -->
+  <div id="addVesselModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-lg font-bold">Tambah Kapal Baru</h3>
+        <button data-modal-close="addVesselModal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">Nama Kapal</label>
+              <input type="text" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">IMO/MMSI</label>
+              <input type="text" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">GT</label>
+              <input type="number" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">LOA</label>
+              <input type="number" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Draft</label>
+              <input type="number" step="0.1" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Bendera</label>
+              <input type="text" class="form-input" required>
+            </div>
+            <div class="form-group col-span-2">
+              <label class="form-label">Jenis Kapal</label>
+              <select class="form-select">
+                <option value="Container">Container</option>
+                <option value="Bulk Carrier">Bulk Carrier</option>
+                <option value="Tanker">Tanker</option>
+                <option value="General Cargo">General Cargo</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="addVesselModal">Batal</button>
+        <button class="btn btn-primary" onclick="saveVessel()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function switchTab(tab) {
+      // Update tab buttons
+      document.querySelectorAll('[id^="tab-"]').forEach(btn => {
+        btn.classList.remove('border-indigo-500', 'text-indigo-600');
+        btn.classList.add('border-transparent', 'text-slate-500');
+      });
+      document.getElementById(`tab-${tab}`).classList.add('border-indigo-500', 'text-indigo-600');
+      document.getElementById(`tab-${tab}`).classList.remove('border-transparent', 'text-slate-500');
+
+      // Update content
+      document.getElementById('content-saved').classList.toggle('hidden', tab !== 'saved');
+      document.getElementById('content-temporary').classList.toggle('hidden', tab !== 'temporary');
+    }
+
+    function createVesselCard(vessel) {
+      const isSaved = vessel.status === 'Saved';
+      return `
+        <div class="card">
+          <div class="flex justify-between items-start mb-3">
+            <h3 class="font-bold text-slate-800">${vessel.name}</h3>
+            <span class="badge ${isSaved ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">
+              ${vessel.status}
+            </span>
+          </div>
+          <div class="space-y-2 mb-4 text-sm">
+            ${vessel.imo ? `<p class="text-slate-600">IMO: ${vessel.imo}</p>` : ''}
+            <p class="text-slate-600">GT: <span class="font-medium">${vessel.gt.toLocaleString()}</span></p>
+            <p class="text-slate-600">Flag: <span class="font-medium">${vessel.flag}</span></p>
+            <p class="text-slate-600">Type: <span class="font-medium">${vessel.type}</span></p>
+            <p class="text-slate-500 text-xs">Terakhir digunakan: ${helpers.formatDate(vessel.lastUsed)}</p>
+            <p class="text-slate-500 text-xs">Total booking: ${vessel.bookingCount}x</p>
+          </div>
+          <div class="flex gap-2">
+            ${isSaved ? `
+              <button class="btn btn-outline flex-1" style="font-size: 0.875rem; padding: 0.5rem;">Edit</button>
+              <button class="btn btn-outline flex-1" style="font-size: 0.875rem; padding: 0.5rem; color: #EF4444;" onclick="deleteVessel('${vessel.id}')">Hapus</button>
+            ` : `
+              <button class="btn btn-primary flex-1" style="font-size: 0.875rem; padding: 0.5rem;" onclick="saveTemporaryVessel('${vessel.id}')">
+                💾 Simpan
+              </button>
+              <button class="btn btn-outline flex-1" style="font-size: 0.875rem; padding: 0.5rem; color: #EF4444;" onclick="deleteVessel('${vessel.id}')">
+                Hapus
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function populateVessels() {
+      const savedContainer = document.getElementById('savedVessels');
+      const temporaryContainer = document.getElementById('temporaryVessels');
+
+      const saved = mockData.agenVessels.filter(v => v.status === 'Saved');
+      const temporary = mockData.agenVessels.filter(v => v.status === 'Temporary');
+
+      savedContainer.innerHTML = saved.map(createVesselCard).join('');
+      temporaryContainer.innerHTML = temporary.length > 0
+        ? temporary.map(createVesselCard).join('')
+        : '<p class="text-slate-500 col-span-3">Tidak ada kapal temporer.</p>';
+    }
+
+    function saveTemporaryVessel(id) {
+      components.showToast('Kapal berhasil disimpan!', 'success');
+      setTimeout(() => populateVessels(), 500);
+    }
+
+    function deleteVessel(id) {
+      app.confirm('Apakah Anda yakin ingin menghapus kapal ini?', () => {
+        components.showToast('Kapal berhasil dihapus!', 'success');
+        setTimeout(() => populateVessels(), 500);
+      });
+    }
+
+    function saveVessel() {
+      components.hideModal('addVesselModal');
+      components.showToast('Kapal baru berhasil ditambahkan!', 'success');
+      setTimeout(() => populateVessels(), 500);
+    }
+
+    populateVessels();
+  </script>
+</body>
+
+</html>

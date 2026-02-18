@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDM Kapten Pandu - TBS Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Manajemen SDM - Kapten Pandu</h1>
+
+      <!-- Header Actions -->
+      <div class="flex justify-between items-center mb-6">
+        <input type="text" placeholder="🔍 Cari kapten pandu..." class="form-input" style="width: 300px;"
+          onkeyup="app.filterTable(this, 'panduTable')">
+        <button class="btn btn-primary" onclick="components.showModal('addPanduModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Tambah Kapten Pandu
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="card">
+        <div class="table-container">
+          <table id="panduTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>NIP</th>
+                <th>Sertifikasi</th>
+                <th>Level</th>
+                <th>Kontak</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="panduTableBody">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div id="addPanduModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-lg font-bold text-slate-800">Tambah Kapten Pandu</h3>
+        <button data-modal-close="addPanduModal" class="text-slate-400 hover:text-slate-600">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" class="form-input" required>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">NIP</label>
+              <input type="text" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" required>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">Sertifikasi</label>
+              <select class="form-select" required>
+                <option value="">Pilih Sertifikasi</option>
+                <option value="Pandu Tingkat 1">Pandu Tingkat 1</option>
+                <option value="Pandu Tingkat 2">Pandu Tingkat 2</option>
+                <option value="Pandu Tingkat 3">Pandu Tingkat 3</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Level</label>
+              <select class="form-select" required>
+                <option value="">Pilih Level</option>
+                <option value="Junior">Junior</option>
+                <option value="Senior">Senior</option>
+                <option value="Expert">Expert</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kontak</label>
+            <input type="tel" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-select" required>
+              <option value="Aktif">Aktif</option>
+              <option value="Cuti">Cuti</option>
+              <option value="Tidak Tersedia">Tidak Tersedia</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="addPanduModal">Batal</button>
+        <button class="btn btn-primary" onclick="savePandu()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function populateTable() {
+      const tbody = document.getElementById('panduTableBody');
+      tbody.innerHTML = mockData.kaptenPandu.map(pandu => `
+        <tr>
+          <td class="font-medium text-sky-600">${pandu.id}</td>
+          <td class="font-medium">${pandu.nama}</td>
+          <td class="text-slate-600">${pandu.nip}</td>
+          <td>${pandu.sertifikasi}</td>
+          <td><span class="badge ${pandu.level === 'Senior' ? 'badge-info' : 'badge-secondary'}">${pandu.level}</span></td>
+          <td class="text-slate-600">${pandu.kontak}</td>
+          <td><span class="badge ${helpers.getStatusBadge(pandu.status)}">${pandu.status}</span></td>
+          <td>
+            <div class="flex gap-2">
+              <button class="btn btn-outline" style="padding: 0.375rem 0.75rem;" onclick="editPandu('${pandu.id}')">
+                Edit
+              </button>
+              <button class="btn btn-outline" style="padding: 0.375rem 0.75rem; color: #EF4444; border-color: #FEE2E2;" onclick="deletePandu('${pandu.id}')">
+                Hapus
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function editPandu(id) {
+      components.showModal('addPanduModal');
+    }
+
+    function deletePandu(id) {
+      app.confirm('Apakah Anda yakin ingin menghapus kapten pandu ini?', () => {
+        components.showToast('Kapten pandu berhasil dihapus!', 'success');
+      });
+    }
+
+    function savePandu() {
+      components.hideModal('addPanduModal');
+      components.showToast('Data kapten pandu berhasil disimpan!', 'success');
+      setTimeout(() => populateTable(), 500);
+    }
+
+    populateTable();
+  </script>
+</body>
+
+</html>

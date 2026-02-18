@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil & Pengaturan - TBS Agen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Profil & Pengaturan</h1>
+
+      <!-- Account Activation Status -->
+      <div class="card mb-6 bg-gradient-to-r from-sky-50 to-teal-50 border-sky-200">
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Status Aktivasi Akun</h3>
+          <p class="text-sm text-slate-600">Akun Anda harus diaktifkan oleh Admin TBS sebelum dapat menggunakan layanan
+          </p>
+        </div>
+
+        <!-- Stepper -->
+        <div class="flex items-center justify-between max-w-3xl mx-auto">
+          <!-- Step 1: Data Lengkap -->
+          <div class="flex flex-col items-center flex-1">
+            <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center mb-2 shadow-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <p class="text-xs font-semibold text-slate-700 text-center">Data Lengkap</p>
+            <p class="text-xs text-slate-500 text-center mt-1">✓ Selesai</p>
+          </div>
+
+          <!-- Connector Line 1 -->
+          <div class="flex-1 h-1 bg-sky-300 mx-2 -mt-10"></div>
+
+          <!-- Step 2: Menunggu Persetujuan -->
+          <div class="flex flex-col items-center flex-1">
+            <div
+              class="w-12 h-12 rounded-full bg-sky-500 flex items-center justify-center mb-2 shadow-lg animate-pulse">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <p class="text-xs font-semibold text-slate-700 text-center">Menunggu Persetujuan</p>
+            <p class="text-xs text-sky-600 text-center mt-1">⏳ Dalam Proses</p>
+          </div>
+
+          <!-- Connector Line 2 -->
+          <div class="flex-1 h-1 bg-slate-200 mx-2 -mt-10"></div>
+
+          <!-- Step 3: Akun Aktif -->
+          <div class="flex flex-col items-center flex-1">
+            <div class="w-12 h-12 rounded-full bg-slate-300 flex items-center justify-center mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-500" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <p class="text-xs font-semibold text-slate-600 text-center">Diterima</p>
+            <p class="text-xs text-slate-500 text-center mt-1">Akun Aktif</p>
+          </div>
+        </div>
+
+        <!-- Info Alert -->
+        <div class="mt-6 p-4 bg-sky-100 border border-sky-300 rounded-lg flex items-start">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-sky-600 mr-3 flex-shrink-0 mt-0.5" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>
+            <p class="text-sm font-medium text-slate-800">Akun Anda sedang dalam proses verifikasi</p>
+            <p class="text-xs text-slate-600 mt-1">Tim Admin TBS akan meninjau dan mengaktifkan akun Anda dalam 1-2 hari
+              kerja. Anda akan menerima notifikasi email setelah akun disetujui.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Company Profile -->
+      <div class="card mb-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-bold text-slate-800">Informasi Perusahaan</h3>
+          <button class="btn btn-outline" onclick="editProfile()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+            Edit
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <p class="text-sm text-slate-500 mb-1">Nama Perusahaan</p>
+            <p class="font-semibold text-slate-800" id="companyName">PT Samudera Lines</p>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500 mb-1">NPWP</p>
+            <p class="font-semibold text-slate-800" id="companyNpwp">01.234.567.8-901.000</p>
+          </div>
+          <div class="col-span-2">
+            <p class="text-sm text-slate-500 mb-1">Alamat</p>
+            <p class="font-semibold text-slate-800" id="companyAddress">Jl. Pelabuhan No. 123, Jakarta Utara 14440</p>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500 mb-1">Telepon</p>
+            <p class="font-semibold text-slate-800" id="companyPhone">+62 21 1234 5678</p>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500 mb-1">Email</p>
+            <p class="font-semibold text-slate-800" id="companyEmail">info@samudralines.com</p>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500 mb-1">Contact Person</p>
+            <p class="font-semibold text-slate-800" id="contactPerson">Bapak Ahmad Wijaya</p>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500 mb-1">HP Contact Person</p>
+            <p class="font-semibold text-slate-800" id="contactPhone">+62 812 3456 7890</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Settings -->
+      <div class="card mb-6">
+        <h3 class="text-lg font-bold text-slate-800 mb-4">Pengaturan Akun</h3>
+
+        <div class="space-y-4">
+          <div>
+            <label class="form-label">Email Login</label>
+            <input type="email" class="form-input" value="admin@samudralines.com" readonly>
+          </div>
+
+          <div>
+            <button class="btn btn-outline" onclick="changePassword()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+              </svg>
+              Ubah Password
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Internal Users (Optional) -->
+      <div class="card">
+        <div class="flex justify-between items-center mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-800">Manajemen User Internal</h3>
+            <p class="text-sm text-slate-500">Staff perusahaan yang dapat mengakses sistem</p>
+          </div>
+          <button class="btn btn-primary" onclick="components.showModal('addUserModal')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Tambah User
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-medium">Ahmad Wijaya</td>
+                <td>ahmad@samudralines.com</td>
+                <td>Admin</td>
+                <td><span class="badge bg-green-100 text-green-700">Aktif</span></td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;">Edit</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="font-medium">Siti Nurhaliza</td>
+                <td>siti@samudralines.com</td>
+                <td>Staff</td>
+                <td><span class="badge bg-green-100 text-green-700">Aktif</span></td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;">Edit</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add User Modal -->
+  <div id="addUserModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-lg font-bold">Tambah User Internal</h3>
+        <button data-modal-close="addUserModal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role</label>
+            <select class="form-select" required>
+              <option value="Admin">Admin (Full Access)</option>
+              <option value="Staff">Staff (Can Book & Pay)</option>
+              <option value="Viewer">Viewer (View Only)</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="addUserModal">Batal</button>
+        <button class="btn btn-primary" onclick="saveUser()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Populate from mock data
+    const profile = mockData.agenProfile;
+    document.getElementById('companyName').textContent = profile.companyName;
+    document.getElementById('companyNpwp').textContent = profile.npwp;
+    document.getElementById('companyAddress').textContent = profile.address;
+    document.getElementById('companyPhone').textContent = profile.phone;
+    document.getElementById('companyEmail').textContent = profile.email;
+    document.getElementById('contactPerson').textContent = profile.contactPerson;
+    document.getElementById('contactPhone').textContent = profile.contactPhone;
+
+    function editProfile() {
+      components.showToast('Fitur edit profil akan segera tersedia!', 'warning');
+    }
+
+    function changePassword() {
+      components.showToast('Fitur ubah password akan segera tersedia!', 'warning');
+    }
+
+    function saveUser() {
+      components.hideModal('addUserModal');
+      components.showToast('User berhasil ditambahkan!', 'success');
+    }
+  </script>
+</body>
+
+</html>

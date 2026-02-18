@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approval Pendaftaran Agen - TBS Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Approval Pendaftaran Agen</h1>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="card border-l-4 border-amber-500">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-amber-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Menunggu Persetujuan</p>
+              <p class="text-2xl font-bold text-slate-800" id="pendingCount">5</p>
+            </div>
+          </div>
+        </div>
+        <div class="card border-l-4 border-green-500">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-green-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Disetujui</p>
+              <p class="text-2xl font-bold text-slate-800" id="approvedCount">12</p>
+            </div>
+          </div>
+        </div>
+        <div class="card border-l-4 border-red-500">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-red-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Ditolak</p>
+              <p class="text-2xl font-bold text-slate-800" id="rejectedCount">3</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="card mb-6">
+        <div class="flex gap-3 border-b border-slate-200">
+          <button class="tab-button active" data-tab="pending" onclick="switchTab('pending')">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Menunggu Persetujuan
+            <span class="ml-2 px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">5</span>
+          </button>
+          <button class="tab-button" data-tab="approved" onclick="switchTab('approved')">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Disetujui
+          </button>
+          <button class="tab-button" data-tab="rejected" onclick="switchTab('rejected')">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Ditolak
+          </button>
+        </div>
+      </div>
+
+      <!-- Pending Requests -->
+      <div id="pendingSection" class="tab-content">
+        <div class="grid grid-cols-1 gap-6" id="pendingList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Approved Requests -->
+      <div id="approvedSection" class="tab-content hidden">
+        <div class="card">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal Disetujui</th>
+                  <th>Nama Perusahaan</th>
+                  <th>NPWP</th>
+                  <th>Email</th>
+                  <th>Contact Person</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="approvedTableBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rejected Requests -->
+      <div id="rejectedSection" class="tab-content hidden">
+        <div class="card">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal Ditolak</th>
+                  <th>Nama Perusahaan</th>
+                  <th>NPWP</th>
+                  <th>Email</th>
+                  <th>Alasan Penolakan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="rejectedTableBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="modal-overlay hidden">
+    <div class="modal" style="max-width: 800px;">
+      <div class="modal-header">
+        <h3 class="text-lg font-bold text-slate-800">Detail Pendaftaran Agen</h3>
+        <button data-modal-close="detailModal" class="text-slate-400 hover:text-slate-600">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalDetailContent">
+        <!-- Populated by JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="detailModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rejection Reason Modal -->
+  <div id="rejectModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-lg font-bold text-slate-800">Alasan Penolakan</h3>
+        <button data-modal-close="rejectModal" class="text-slate-400 hover:text-slate-600">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Alasan Penolakan <span class="text-red-500">*</span></label>
+          <textarea id="rejectionReason" class="form-input" rows="4"
+            placeholder="Jelaskan alasan penolakan pendaftaran..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="rejectModal">Batal</button>
+        <button class="btn" style="background: #EF4444; color: white;" onclick="confirmReject()">Tolak
+          Pendaftaran</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Mock data for agent registrations
+    const mockAgentRegistrations = {
+      pending: [
+        {
+          id: 'AGN-001',
+          companyName: 'PT Samudera Lines',
+          npwp: '01.234.567.8-901.000',
+          address: 'Jl. Pelabuhan No. 123, Jakarta Utara 14440',
+          phone: '+62 21 1234 5678',
+          email: 'info@samudralines.com',
+          contactPerson: 'Bapak Ahmad Wijaya',
+          contactPhone: '+62 812 3456 7890',
+          registrationDate: '2024-02-10',
+          documents: ['NPWP', 'SIUP', 'TDP']
+        },
+        {
+          id: 'AGN-002',
+          companyName: 'PT Nusantara Shipping',
+          npwp: '02.345.678.9-012.000',
+          address: 'Jl. Maritime Plaza No. 45, Surabaya 60175',
+          phone: '+62 31 9876 5432',
+          email: 'contact@nusantarashipping.com',
+          contactPerson: 'Ibu Siti Rahayu',
+          contactPhone: '+62 856 7890 1234',
+          registrationDate: '2024-02-09',
+          documents: ['NPWP', 'SIUP', 'TDP', 'Akta Perusahaan']
+        },
+        {
+          id: 'AGN-003',
+          companyName: 'CV Bahtera Jaya',
+          npwp: '03.456.789.0-123.000',
+          address: 'Jl. Dermaga Raya No. 78, Makassar 90111',
+          phone: '+62 411 1234 567',
+          email: 'admin@bahterajaya.com',
+          contactPerson: 'Bapak Hendro Susanto',
+          contactPhone: '+62 821 2345 6789',
+          registrationDate: '2024-02-08',
+          documents: ['NPWP', 'SIUP']
+        },
+        {
+          id: 'AGN-004',
+          companyName: 'PT Archipelago Marine',
+          npwp: '04.567.890.1-234.000',
+          address: 'Jl. Pelabuhan Tanjung Priok, Jakarta 14310',
+          phone: '+62 21 4567 8901',
+          email: 'info@archipelagomarine.co.id',
+          contactPerson: 'Bapak Andi Prasetyo',
+          contactPhone: '+62 813 4567 8901',
+          registrationDate: '2024-02-07',
+          documents: ['NPWP', 'SIUP', 'TDP', 'ISO Certificate']
+        },
+        {
+          id: 'AGN-005',
+          companyName: 'PT Trans Ocean Logistics',
+          npwp: '05.678.901.2-345.000',
+          address: 'Jl. Raya Pelabuhan No. 234, Bali 80361',
+          phone: '+62 361 2345 678',
+          email: 'contact@transoceanlgs.com',
+          contactPerson: 'Ibu Dewi Kartika',
+          contactPhone: '+62 878 9012 3456',
+          registrationDate: '2024-02-06',
+          documents: ['NPWP', 'SIUP', 'TDP']
+        }
+      ],
+      approved: [
+        {
+          id: 'AGN-101',
+          companyName: 'PT Pelayaran Nusantara',
+          npwp: '11.111.111.1-111.000',
+          email: 'info@pelayarannusantara.com',
+          contactPerson: 'Bapak Budi Santoso',
+          approvedDate: '2024-02-05',
+          approvedBy: 'Admin TBS'
+        }
+      ],
+      rejected: [
+        {
+          id: 'AGN-201',
+          companyName: 'CV Laut Biru',
+          npwp: '99.999.999.9-999.000',
+          email: 'info@lautbiru.com',
+          rejectedDate: '2024-02-04',
+          rejectedBy: 'Admin TBS',
+          reason: 'Dokumen NPWP tidak valid dan tidak sesuai dengan ketentuan'
+        }
+      ]
+    };
+
+    let currentRejectId = null;
+
+    function switchTab(tab) {
+      // Update tab buttons
+      document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+
+      // Update sections
+      document.querySelectorAll('.tab-content').forEach(section => {
+        section.classList.add('hidden');
+      });
+      document.getElementById(`${tab}Section`).classList.remove('hidden');
+    }
+
+    function renderPendingRequests() {
+      const container = document.getElementById('pendingList');
+      container.innerHTML = mockAgentRegistrations.pending.map(agent => `
+        <div class="card border-l-4 border-amber-400">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <div class="flex items-center gap-3 mb-2">
+                <h3 class="text-lg font-bold text-slate-800">${agent.companyName}</h3>
+                <span class="badge bg-amber-100 text-amber-700">Pending</span>
+              </div>
+              <p class="text-sm text-slate-500">ID: ${agent.id} • Terdaftar: ${app.formatDate(agent.registrationDate)}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <p class="text-sm text-slate-500 mb-1">NPWP</p>
+              <p class="font-semibold text-slate-800">${agent.npwp}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500 mb-1">Email</p>
+              <p class="font-semibold text-slate-800">${agent.email}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500 mb-1">Contact Person</p>
+              <p class="font-semibold text-slate-800">${agent.contactPerson}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500 mb-1">No. Telepon</p>
+              <p class="font-semibold text-slate-800">${agent.contactPhone}</p>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <p class="text-sm text-slate-500 mb-2">Dokumen Terupload:</p>
+            <div class="flex gap-2 flex-wrap">
+              ${agent.documents.map(doc => `
+                <span class="px-3 py-1 bg-sky-100 text-sky-700 text-xs font-medium rounded-full">
+                  📄 ${doc}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex gap-3 pt-4 border-t border-slate-200">
+            <button class="btn btn-outline flex-1" onclick="viewDetail('${agent.id}')">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              Lihat Detail
+            </button>
+            <button class="btn" style="background: #10B981; color: white; flex: 1;" onclick="approveAgent('${agent.id}')">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Setujui
+            </button>
+            <button class="btn" style="background: #EF4444; color: white; flex: 1;" onclick="rejectAgent('${agent.id}')">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              Tolak
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderApprovedTable() {
+      const tbody = document.getElementById('approvedTableBody');
+      tbody.innerHTML = mockAgentRegistrations.approved.map(agent => `
+        <tr>
+          <td class="text-slate-600">${app.formatDate(agent.approvedDate)}</td>
+          <td class="font-medium">${agent.companyName}</td>
+          <td class="text-slate-600">${agent.npwp}</td>
+          <td class="text-slate-600">${agent.email}</td>
+          <td class="text-slate-600">${agent.contactPerson}</td>
+          <td>
+            <button class="btn btn-outline" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;" onclick="viewDetail('${agent.id}')">
+              Detail
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderRejectedTable() {
+      const tbody = document.getElementById('rejectedTableBody');
+      tbody.innerHTML = mockAgentRegistrations.rejected.map(agent => `
+        <tr>
+          <td class="text-slate-600">${app.formatDate(agent.rejectedDate)}</td>
+          <td class="font-medium">${agent.companyName}</td>
+          <td class="text-slate-600">${agent.npwp}</td>
+          <td class="text-slate-600">${agent.email}</td>
+          <td class="text-slate-600 text-sm">${agent.reason}</td>
+          <td>
+            <button class="btn btn-outline" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;" onclick="viewDetail('${agent.id}')">
+              Detail
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function viewDetail(id) {
+      const agent = [...mockAgentRegistrations.pending, ...mockAgentRegistrations.approved, ...mockAgentRegistrations.rejected]
+        .find(a => a.id === id);
+
+      if (!agent) return;
+
+      const content = document.getElementById('modalDetailContent');
+      content.innerHTML = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-sm text-slate-500 mb-1">ID Pendaftaran</p>
+              <p class="font-semibold text-slate-800">${agent.id}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500 mb-1">Tanggal Pendaftaran</p>
+              <p class="font-semibold text-slate-800">${app.formatDate(agent.registrationDate || agent.approvedDate || agent.rejectedDate)}</p>
+            </div>
+            <div class="col-span-2">
+              <p class="text-sm text-slate-500 mb-1">Nama Perusahaan</p>
+              <p class="font-semibold text-slate-800">${agent.companyName}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500 mb-1">NPWP</p>
+              <p class="font-semibold text-slate-800">${agent.npwp}</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500 mb-1">Email</p>
+              <p class="font-semibold text-slate-800">${agent.email}</p>
+            </div>
+            ${agent.address ? `
+              <div class="col-span-2">
+                <p class="text-sm text-slate-500 mb-1">Alamat</p>
+                <p class="font-semibold text-slate-800">${agent.address}</p>
+              </div>
+            ` : ''}
+            ${agent.phone ? `
+              <div>
+                <p class="text-sm text-slate-500 mb-1">Telepon Kantor</p>
+                <p class="font-semibold text-slate-800">${agent.phone}</p>
+              </div>
+            ` : ''}
+            ${agent.contactPerson ? `
+              <div>
+                <p class="text-sm text-slate-500 mb-1">Contact Person</p>
+                <p class="font-semibold text-slate-800">${agent.contactPerson}</p>
+              </div>
+            ` : ''}
+            ${agent.contactPhone ? `
+              <div>
+                <p class="text-sm text-slate-500 mb-1">HP Contact Person</p>
+                <p class="font-semibold text-slate-800">${agent.contactPhone}</p>
+              </div>
+            ` : ''}
+            ${agent.documents ? `
+              <div class="col-span-2">
+                <p class="text-sm text-slate-500 mb-2">Dokumen Terupload</p>
+                <div class="flex gap-2 flex-wrap">
+                  ${agent.documents.map(doc => `
+                    <span class="px-3 py-1 bg-sky-100 text-sky-700 text-xs font-medium rounded-full">
+                      📄 ${doc}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+            ${agent.reason ? `
+              <div class="col-span-2">
+                <p class="text-sm text-slate-500 mb-1">Alasan Penolakan</p>
+                <p class="font-semibold text-red-600">${agent.reason}</p>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      components.showModal('detailModal');
+    }
+
+    function approveAgent(id) {
+      const agent = mockAgentRegistrations.pending.find(a => a.id === id);
+      if (!agent) return;
+
+      app.confirm(
+        `Apakah Anda yakin ingin menyetujui pendaftaran <strong>${agent.companyName}</strong>?<br><br>Agen akan dapat mengakses sistem setelah disetujui.`,
+        () => {
+          components.showToast('Pendaftaran agen berhasil disetujui!', 'success');
+          // In real app, this would make API call
+          setTimeout(() => location.reload(), 1500);
+        }
+      );
+    }
+
+    function rejectAgent(id) {
+      currentRejectId = id;
+      components.showModal('rejectModal');
+    }
+
+    function confirmReject() {
+      const reason = document.getElementById('rejectionReason').value.trim();
+      if (!reason) {
+        components.showToast('Harap isi alasan penolakan!', 'error');
+        return;
+      }
+
+      const agent = mockAgentRegistrations.pending.find(a => a.id === currentRejectId);
+      if (!agent) return;
+
+      components.hideModal('rejectModal');
+      components.showToast(`Pendaftaran ${agent.companyName} berhasil ditolak`, 'success');
+      // In real app, this would make API call
+      setTimeout(() => location.reload(), 1500);
+    }
+
+    // Initialize
+    renderPendingRequests();
+    renderApprovedTable();
+    renderRejectedTable();
+  </script>
+</body>
+
+</html>

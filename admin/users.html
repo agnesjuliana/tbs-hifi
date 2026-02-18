@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Pengguna - TBS Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Manajemen Pengguna & RBAC</h1>
+
+      <!-- Role Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="card border-l-4 border-red-500">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-red-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Admin</p>
+              <p class="text-2xl font-bold text-slate-800">3</p>
+            </div>
+          </div>
+        </div>
+        <div class="card border-l-4 border-sky-500">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-sky-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-sky-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Agen Kapal</p>
+              <p class="text-2xl font-bold text-slate-800">28</p>
+            </div>
+          </div>
+        </div>
+        <div class="card border-l-4 border-teal-500">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-teal-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-teal-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-slate-500">Kapten Pandu</p>
+              <p class="text-2xl font-bold text-slate-800">8</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex justify-between items-center mb-6">
+        <div class="flex gap-3">
+          <input type="text" placeholder="🔍 Cari pengguna..." class="form-input" style="width: 300px;"
+            onkeyup="filterUsers(this.value)">
+          <select class="form-select" style="width: 200px;" onchange="filterByRole(this.value)">
+            <option value="">Semua Role</option>
+            <option value="Admin">Admin</option>
+            <option value="Agen Kapal">Agen Kapal</option>
+            <option value="Kapten Pandu">Kapten Pandu</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="components.showModal('addUserModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Tambah Pengguna
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="card">
+        <div class="table-container">
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Last Login</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Permission Matrix -->
+      <div class="card mt-6">
+        <h3 class="text-lg font-bold text-slate-800 mb-4">Permission Matrix (RBAC)</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Module/Feature</th>
+                <th class="text-center">Admin</th>
+                <th class="text-center">Agen Kapal</th>
+                <th class="text-center">Kapten Pandu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-medium">Dashboard</td>
+                <td class="text-center">✅</td>
+                <td class="text-center">✅</td>
+                <td class="text-center">✅</td>
+              </tr>
+              <tr>
+                <td class="font-medium">Permohonan Layanan</td>
+                <td class="text-center">✅ Full</td>
+                <td class="text-center">✅ Create/View</td>
+                <td class="text-center">❌</td>
+              </tr>
+              <tr>
+                <td class="font-medium">Penjadwalan</td>
+                <td class="text-center">✅ Full</td>
+                <td class="text-center">👁️ View Only</td>
+                <td class="text-center">👁️ View Only</td>
+              </tr>
+              <tr>
+                <td class="font-medium">SDM & Aset</td>
+                <td class="text-center">✅ Full</td>
+                <td class="text-center">❌</td>
+                <td class="text-center">❌</td>
+              </tr>
+              <tr>
+                <td class="font-medium">Monitoring</td>
+                <td class="text-center">✅ Full</td>
+                <td class="text-center">👁️ View Only</td>
+                <td class="text-center">✅ Update Status</td>
+              </tr>
+              <tr>
+                <td class="font-medium">Invoicing & Pembayaran</td>
+                <td class="text-center">✅ Full</td>
+                <td class="text-center">👁️ View & Pay</td>
+                <td class="text-center">❌</td>
+              </tr>
+              <tr>
+                <td class="font-medium">Laporan</td>
+                <td class="text-center">✅ Full</td>
+                <td class="text-center">👁️ Own Data</td>
+                <td class="text-center">👁️ Own Data</td>
+              </tr>
+              <tr>
+                <td class="font-medium">User Management</td>
+                <td class="text-center">✅ Full</td>
+                <td class="text-center">❌</td>
+                <td class="text-center">❌</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add User Modal -->
+  <div id="addUserModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-lg font-bold text-slate-800">Tambah Pengguna Baru</h3>
+        <button data-modal-close="addUserModal" class="text-slate-400 hover:text-slate-600">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role</label>
+            <select class="form-select" required>
+              <option value="">Pilih Role</option>
+              <option value="Admin">Admin</option>
+              <option value="Agen Kapal">Agen Kapal</option>
+              <option value="Kapten Pandu">Kapten Pandu</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-select" required>
+              <option value="Aktif">Aktif</option>
+              <option value="Nonaktif">Nonaktif</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="addUserModal">Batal</button>
+        <button class="btn btn-primary" onclick="saveUser()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    let currentUsers = mockData.users;
+
+    function getRoleBadge(role) {
+      const badges = {
+        'Admin': 'bg-red-100 text-red-700',
+        'Agen Kapal': 'bg-sky-100 text-sky-700',
+        'Kapten Pandu': 'bg-teal-100 text-teal-700'
+      };
+      return badges[role] || 'bg-slate-100 text-slate-700';
+    }
+
+    function populateUsers(data = currentUsers) {
+      const tbody = document.getElementById('usersTableBody');
+      tbody.innerHTML = data.map(user => `
+        <tr>
+          <td class="font-medium text-sky-600">${user.id}</td>
+          <td class="font-medium">${user.nama}</td>
+          <td class="text-slate-600">${user.email}</td>
+          <td><span class="badge ${getRoleBadge(user.role)}">${user.role}</span></td>
+          <td><span class="badge ${helpers.getStatusBadge(user.status)}">${user.status}</span></td>
+          <td class="text-slate-600 text-xs">${user.lastLogin}</td>
+          <td>
+            <div class="flex gap-2">
+              <button class="btn btn-outline" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;" onclick="editUser('${user.id}')">
+                Edit
+              </button>
+              <button class="btn btn-outline" style="padding: 0.375rem 0.75rem; font-size: 0.75rem; color: #F59E0B;" onclick="resetPassword('${user.id}')">
+                Reset
+              </button>
+              <button class="btn btn-outline" style="padding: 0.375rem 0.75rem; font-size: 0.75rem; color: #EF4444;" onclick="deactivateUser('${user.id}')">
+                Nonaktifkan
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterByRole(role) {
+      currentUsers = role === '' ? mockData.users : mockData.users.filter(u => u.role === role);
+      populateUsers();
+    }
+
+    function filterUsers(query) {
+      const filtered = mockData.users.filter(u =>
+        u.nama.toLowerCase().includes(query.toLowerCase()) ||
+        u.email.toLowerCase().includes(query.toLowerCase())
+      );
+      populateUsers(filtered);
+    }
+
+    function editUser(id) {
+      components.showModal('addUserModal');
+    }
+
+    function resetPassword(id) {
+      app.confirm('Apakah Anda yakin ingin reset password pengguna ini?', () => {
+        components.showToast('Password berhasil direset!', 'success');
+      });
+    }
+
+    function deactivateUser(id) {
+      app.confirm('Apakah Anda yakin ingin menonaktifkan pengguna ini?', () => {
+        components.showToast('Pengguna berhasil dinonaktifkan!', 'success');
+      });
+    }
+
+    function saveUser() {
+      components.hideModal('addUserModal');
+      components.showToast('Pengguna berhasil ditambahkan!', 'success');
+      setTimeout(() => populateUsers(), 500);
+    }
+
+    populateUsers();
+  </script>
+</body>
+
+</html>

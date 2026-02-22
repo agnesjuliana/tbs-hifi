@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penjadwalan - TBS Dispatcher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Penjadwalan</h1>
+
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-800">Penjadwalan Operasi</h2>
+          <p class="text-slate-500 text-sm mt-1">Atur jadwal dan alokasi resource untuk setiap permohonan layanan</p>
+        </div>
+      </div>
+
+      <!-- Pending Scheduling -->
+      <div class="card mb-6">
+        <h3 class="text-lg font-bold text-slate-800 mb-4">⏳ Menunggu Penjadwalan</h3>
+        <div class="space-y-4">
+          <div class="border-2 border-amber-200 rounded-lg p-4 bg-amber-50">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <h4 class="font-bold text-slate-800 text-lg">MV Ocean Glory</h4>
+                <p class="text-sm text-slate-600">Pemanduan + Penundaan • Inbound • GT: 45,000</p>
+                <p class="text-sm text-slate-600 mt-1">Agen: PT Samudera Lines</p>
+              </div>
+              <span class="badge badge-warning">Belum Dijadwalkan</span>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 text-sm">
+              <div>
+                <p class="text-slate-500">ETA</p>
+                <p class="font-medium">07 Feb 2024, 14:00</p>
+              </div>
+              <div>
+                <p class="text-slate-500">LOA</p>
+                <p class="font-medium">185 m</p>
+              </div>
+              <div>
+                <p class="text-slate-500">Draft</p>
+                <p class="font-medium">12.5 m</p>
+              </div>
+              <div>
+                <p class="text-slate-500">Bendera</p>
+                <p class="font-medium">Panama</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+              <div>
+                <label class="form-label text-sm">Kapten Pandu</label>
+                <select class="form-input">
+                  <option>Pilih Kapten Pandu</option>
+                  <option>Kpt. Budi Santoso (Tersedia)</option>
+                  <option>Kpt. Agus Wijaya (Tersedia)</option>
+                  <option disabled>Kpt. Eko Prasetyo (Cuti)</option>
+                  <option>Kpt. Rudi Hartono (Tersedia)</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label text-sm">Tugboat</label>
+                <select class="form-input">
+                  <option>Pilih Tugboat</option>
+                  <option>TB Samudra 1 (Available - 3200HP)</option>
+                  <option>TB Samudra 2 (Available - 2800HP)</option>
+                  <option>TB Nusantara 1 (Available - 2500HP)</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label text-sm">Speedboat</label>
+                <select class="form-input">
+                  <option>Pilih Speedboat</option>
+                  <option>SB Cepat 1 (Available)</option>
+                  <option disabled>SB Cepat 2 (Maintenance)</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button class="btn btn-primary" onclick="scheduleOperation('PMH-001')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                Jadwalkan Operasi
+              </button>
+            </div>
+          </div>
+
+          <div class="border-2 border-amber-200 rounded-lg p-4 bg-amber-50">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <h4 class="font-bold text-slate-800 text-lg">MV Eastern Wind</h4>
+                <p class="text-sm text-slate-600">Pemanduan + Penundaan • Shifting • GT: 28,000</p>
+                <p class="text-sm text-slate-600 mt-1">Agen: PT Global Shipping</p>
+              </div>
+              <span class="badge badge-warning">Belum Dijadwalkan</span>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 text-sm">
+              <div>
+                <p class="text-slate-500">ETA</p>
+                <p class="font-medium">08 Feb 2024, 08:00</p>
+              </div>
+              <div>
+                <p class="text-slate-500">LOA</p>
+                <p class="font-medium">155 m</p>
+              </div>
+              <div>
+                <p class="text-slate-500">Draft</p>
+                <p class="font-medium">9.8 m</p>
+              </div>
+              <div>
+                <p class="text-slate-500">Bendera</p>
+                <p class="font-medium">Singapore</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+              <div>
+                <label class="form-label text-sm">Kapten Pandu</label>
+                <select class="form-input">
+                  <option>Pilih Kapten Pandu</option>
+                  <option>Kpt. Budi Santoso (Tersedia)</option>
+                  <option>Kpt. Agus Wijaya (Tersedia)</option>
+                  <option>Kpt. Rudi Hartono (Tersedia)</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label text-sm">Tugboat</label>
+                <select class="form-input">
+                  <option>Pilih Tugboat</option>
+                  <option>TB Samudra 1 (Available - 3200HP)</option>
+                  <option>TB Samudra 2 (Available - 2800HP)</option>
+                  <option>TB Nusantara 1 (Available - 2500HP)</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label text-sm">Speedboat</label>
+                <select class="form-input">
+                  <option>Pilih Speedboat</option>
+                  <option>SB Cepat 1 (Available)</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button class="btn btn-primary" onclick="scheduleOperation('PMH-003')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                Jadwalkan Operasi
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Already Scheduled -->
+      <div class="card">
+        <h3 class="text-lg font-bold text-slate-800 mb-4">✅ Sudah Dijadwalkan</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Kapal</th>
+                <th>Layanan</th>
+                <th>Jadwal</th>
+                <th>Kapten</th>
+                <th>Tugboat</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-medium text-amber-600">PMH-001</td>
+                <td class="font-medium">MV Pacific Star</td>
+                <td class="text-sm">Pemanduan Outbound</td>
+                <td class="text-sm">07 Feb, 16:30</td>
+                <td class="text-sm">Kpt. Agus Wijaya</td>
+                <td class="text-sm">-</td>
+                <td><span class="badge badge-info">Terjadwal</span></td>
+                <td><button class="btn btn-outline btn-sm" onclick="reschedule('PMH-001')">Reschedule</button></td>
+              </tr>
+              <tr>
+                <td class="font-medium text-amber-600">PMH-005</td>
+                <td class="font-medium">MV Global Trader</td>
+                <td class="text-sm">Pemanduan + Penundaan</td>
+                <td class="text-sm">09 Feb, 08:00</td>
+                <td class="text-sm">Kpt. Agus Wijaya</td>
+                <td class="text-sm">TB Samudra 1</td>
+                <td><span class="badge badge-info">Terjadwal</span></td>
+                <td><button class="btn btn-outline btn-sm" onclick="reschedule('PMH-005')">Reschedule</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function scheduleOperation(id) {
+      app.confirm('Jadwalkan operasi ini?', () => {
+        components.showToast('Operasi berhasil dijadwalkan! ✅', 'success');
+      });
+    }
+    function reschedule(id) {
+      components.showToast('Membuka form reschedule...', 'success');
+    }
+  </script>
+</body>
+
+</html>

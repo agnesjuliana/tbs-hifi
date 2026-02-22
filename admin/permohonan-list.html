@@ -193,9 +193,98 @@
       }
     }
 
+    // === Agent Izin Usaha Lookup ===
+    const agenIzinUsaha = {
+      'PT Samudera Lines': { izinNo: 'SIUP-001/2023/DKI', expiry: '2027-06-15', status: 'Aktif' },
+      'PT Pelayaran Nusantara': { izinNo: 'SIUP-100/2022/DKI', expiry: '2027-02-28', status: 'Aktif' },
+      'PT Global Shipping': { izinNo: 'SIUP-200/2021/JTM', expiry: '2025-04-10', status: 'Aktif' },
+      'PT Global Maritime': { izinNo: 'SIUP-088/2021/JTM', expiry: '2025-08-15', status: 'Aktif' },
+      'CV Karunia Bahari': { izinNo: 'SIUP-055/2020/KALTIM', expiry: '2024-05-01', status: 'Suspended' },
+    };
+
+    function getIzinInfo(expiry) {
+      if (!expiry) return { bg: 'bg-slate-50 border-slate-200', text: 'text-slate-600', badge: '', label: '-' };
+      const diff = (new Date(expiry) - new Date()) / (1000 * 60 * 60 * 24);
+      if (diff < 0) return { bg: 'bg-red-50 border-red-200', text: 'text-red-600', badge: '<span class="ml-1 px-2 py-0.5 bg-red-100 text-red-700 text-xs font-bold rounded-full">Expired</span>', label: 'Kadaluarsa' };
+      if (diff < 90) return { bg: 'bg-amber-50 border-amber-200', text: 'text-amber-600', badge: '<span class="ml-1 px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-bold rounded-full">Segera Habis</span>', label: 'Segera Habis' };
+      return { bg: 'bg-green-50 border-green-200', text: 'text-green-600', badge: '<span class="ml-1 px-2 py-0.5 bg-green-100 text-green-700 text-xs font-bold rounded-full">Aktif</span>', label: 'Aktif' };
+    }
+
+    function getOutstandingInvoices(agenName) {
+      return (mockData.invoices || []).filter(inv => inv.agenKapal === agenName && inv.status === 'Belum Dibayar');
+    }
+
     function showDetail(id) {
       const item = mockData.permohonan.find(p => p.id === id);
+      const agen = agenIzinUsaha[item.agenKapal];
+      const izin = agen ? getIzinInfo(agen.expiry) : null;
+      const outstanding = getOutstandingInvoices(item.agenKapal);
+
+      let alertsHtml = '';
+
+      // Izin Usaha Section
+      if (agen) {
+        alertsHtml += `
+          <div class="p-3 rounded-lg border ${izin.bg} mb-3">
+            <div class="flex items-center gap-2 mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ${izin.text}" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <span class="text-xs font-bold uppercase tracking-wider ${izin.text}">Status Izin Usaha Agen</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <p class="text-xs text-slate-500">Nomor SIUP</p>
+                <p class="font-semibold text-sm text-slate-800">${agen.izinNo}</p>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500">Berlaku Sampai</p>
+                <p class="font-semibold text-sm ${izin.text}">${app.formatDate(agen.expiry)} ${izin.badge}</p>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500">Status Verifikasi</p>
+                <p>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${agen.status === 'Aktif' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                    <span class="w-1.5 h-1.5 rounded-full ${agen.status === 'Aktif' ? 'bg-green-500' : 'bg-red-500'}"></span>
+                    ${agen.status}
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // Outstanding Invoice Warning
+      if (outstanding.length > 0) {
+        const totalUtang = outstanding.reduce((sum, inv) => sum + inv.total, 0);
+        alertsHtml += `
+          <div class="p-3 rounded-lg border border-red-300 bg-red-50 mb-3">
+            <div class="flex items-center gap-2 mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
+              <span class="text-xs font-bold uppercase tracking-wider text-red-600">⚠️ Outstanding Invoice</span>
+            </div>
+            <p class="text-sm text-red-700 mb-2">Agen <strong>${item.agenKapal}</strong> memiliki <strong>${outstanding.length}</strong> invoice yang belum dibayar:</p>
+            <div class="space-y-1">
+              ${outstanding.map(inv => `
+                <div class="flex justify-between items-center bg-white rounded px-3 py-1.5 border border-red-200">
+                  <div>
+                    <span class="text-xs font-semibold text-slate-800">${inv.noInvoice}</span>
+                    <span class="text-xs text-slate-500 ml-2">${inv.namaKapal}</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-sm font-bold text-red-600">Rp ${inv.total.toLocaleString('id-ID')}</span>
+                    <span class="text-xs text-red-500 ml-1">• Jatuh tempo: ${app.formatDate(inv.jatuhTempo)}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex justify-between items-center mt-2 pt-2 border-t border-red-200">
+              <span class="text-xs font-semibold text-red-700">Total Outstanding</span>
+              <span class="text-sm font-bold text-red-700">Rp ${totalUtang.toLocaleString('id-ID')}</span>
+            </div>
+          </div>`;
+      }
+
       document.getElementById('detailContent').innerHTML = `
+        ${alertsHtml}
         <div class="grid grid-cols-2 gap-4">
           <div>
             <p class="text-sm text-slate-500">ID Permohonan</p>

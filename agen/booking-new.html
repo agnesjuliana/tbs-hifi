@@ -9,6 +9,194 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/custom.css">
+  <style>
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.875rem;
+      border: 3px solid #cbd5e1;
+      color: #94a3b8;
+      background: white;
+      transition: all 0.3s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step-circle.active {
+      border-color: #0ea5e9;
+      color: #0ea5e9;
+      background: #e0f2fe;
+    }
+
+    .step-circle.done {
+      border-color: #10b981;
+      color: white;
+      background: #10b981;
+    }
+
+    .step-label {
+      font-size: 0.75rem;
+      margin-top: 0.5rem;
+      color: #94a3b8;
+      font-weight: 500;
+      text-align: center;
+      transition: color 0.3s;
+    }
+
+    .step-label.active {
+      color: #0ea5e9;
+      font-weight: 600;
+    }
+
+    .step-label.done {
+      color: #10b981;
+    }
+
+    .step-line {
+      position: absolute;
+      top: 20px;
+      left: calc(50% + 20px);
+      right: calc(-50% + 20px);
+      height: 3px;
+      background: #e2e8f0;
+      z-index: 0;
+    }
+
+    .step-line.done {
+      background: #10b981;
+    }
+
+    .step-item:last-child .step-line {
+      display: none;
+    }
+
+    .step-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .ship-type-card {
+      cursor: pointer;
+      border: 2px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .ship-type-card:hover {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    .ship-type-card.selected {
+      border-color: #0ea5e9;
+      background: #e0f2fe;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+
+    .ship-type-card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .ship-type-card .label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #1e293b;
+    }
+
+    .ship-type-card .desc {
+      font-size: 0.7rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .loc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      color: #475569;
+      user-select: none;
+    }
+
+    .loc-chip:hover {
+      border-color: #93c5fd;
+    }
+
+    .loc-chip.selected {
+      border-color: #0ea5e9;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.875rem;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-label {
+      color: #64748b;
+    }
+
+    .summary-value {
+      font-weight: 600;
+      color: #1e293b;
+      text-align: right;
+    }
+  </style>
 </head>
 
 <body>
@@ -17,167 +205,525 @@
       <h1 data-page-title style="display: none;">Buat Pemesanan Baru</h1>
 
       <div class="card max-w-4xl mx-auto">
-        <h2 class="text-2xl font-bold text-slate-800 mb-6">Form Pemesanan Layanan</h2>
+        <div class="flex items-center gap-2 mb-2">
+          <a href="booking-list.html" class="text-slate-400 hover:text-slate-600 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </a>
+          <h2 class="text-2xl font-bold text-slate-800">Pemesanan Layanan Baru</h2>
+        </div>
+        <p class="text-slate-500 text-sm mb-6">Lengkapi formulir di bawah ini untuk mengajukan pemesanan layanan</p>
 
-        <form id="bookingForm">
-          <!-- Step 1: Pilih/Add Vessel -->
-          <div class="mb-8">
-            <h3 class="text-lg font-semibold text-slate-800 mb-4">1. Informasi Kapal</h3>
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+          <div class="step-item">
+            <div class="step-circle active" id="stepCircle1">1</div>
+            <div class="step-label active" id="stepLabel1">Informasi Kapal</div>
+            <div class="step-line" id="stepLine1"></div>
+          </div>
+          <div class="step-item">
+            <div class="step-circle" id="stepCircle2">2</div>
+            <div class="step-label" id="stepLabel2">Jenis Layanan</div>
+            <div class="step-line" id="stepLine2"></div>
+          </div>
+          <div class="step-item">
+            <div class="step-circle" id="stepCircle3">3</div>
+            <div class="step-label" id="stepLabel3">Kontak & Pelabuhan</div>
+            <div class="step-line" id="stepLine3"></div>
+          </div>
+          <div class="step-item">
+            <div class="step-circle" id="stepCircle4">4</div>
+            <div class="step-label" id="stepLabel4">Rangkuman</div>
+          </div>
+        </div>
 
+        <!-- ========== STEP 1: Informasi Kapal ========== -->
+        <div class="step-panel active" id="panel1">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Informasi Kapal</h3>
+          <p class="text-sm text-slate-500 mb-5">Pilih jenis kapal terlebih dahulu, kemudian lengkapi data kapal</p>
+
+          <!-- Jenis Kapal Selection -->
+          <div class="form-group">
+            <label class="form-label font-semibold">Jenis Kapal *</label>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-3" id="shipTypeGrid">
+              <div class="ship-type-card" onclick="selectShipType('general_cargo')">
+                <div class="icon">🚢</div>
+                <div class="label">General Cargo</div>
+              </div>
+              <div class="ship-type-card" onclick="selectShipType('spob')">
+                <div class="icon">🛢️</div>
+                <div class="label">SPOB</div>
+                <div class="desc">Self-Propelled Oil Barge</div>
+              </div>
+              <div class="ship-type-card" onclick="selectShipType('penumpang')">
+                <div class="icon">⛴️</div>
+                <div class="label">Kapal Penumpang</div>
+              </div>
+              <div class="ship-type-card" onclick="selectShipType('tug_workbarge')">
+                <div class="icon">🚧</div>
+                <div class="label">Tugboat + Workbarge</div>
+              </div>
+              <div class="ship-type-card" onclick="selectShipType('tug_barge')">
+                <div class="icon">📦</div>
+                <div class="label">Tugboat + Barge</div>
+              </div>
+              <div class="ship-type-card" onclick="selectShipType('ferry')">
+                <div class="icon">🚢</div>
+                <div class="label">Ferry</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Forms Container -->
+          <div id="dynamicShipForm" class="hidden mt-6">
+            <!-- General Cargo Form -->
+            <div id="form_general_cargo" class="ship-form hidden">
+              <div class="bg-sky-50 rounded-lg p-4 mb-4">
+                <h4 class="font-semibold text-sky-800 mb-1">🚢 Data Kapal General Cargo</h4>
+                <p class="text-xs text-sky-600">Lengkapi informasi kapal barang umum</p>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="form-group"><label class="form-label">Nama Kapal *</label><input type="text"
+                    class="form-input" data-field="nama_kapal" placeholder="MV Ocean Glory"></div>
+                <div class="form-group"><label class="form-label">IMO Number</label><input type="text"
+                    class="form-input" data-field="imo" placeholder="IMO 1234567"></div>
+                <div class="form-group"><label class="form-label">GT (Gross Tonnage) *</label><input type="number"
+                    class="form-input" data-field="gt" placeholder="45000"></div>
+                <div class="form-group"><label class="form-label">DWT (Deadweight Tonnage)</label><input type="number"
+                    class="form-input" data-field="dwt" placeholder="55000"></div>
+                <div class="form-group"><label class="form-label">LOA (Length Overall) m *</label><input type="number"
+                    step="0.1" class="form-input" data-field="loa" placeholder="185"></div>
+                <div class="form-group"><label class="form-label">Beam (Lebar) m</label><input type="number" step="0.1"
+                    class="form-input" data-field="beam" placeholder="28"></div>
+                <div class="form-group"><label class="form-label">Draft (Sarat Air) m *</label><input type="number"
+                    step="0.1" class="form-input" data-field="draft" placeholder="12.5"></div>
+                <div class="form-group"><label class="form-label">Bendera *</label><input type="text" class="form-input"
+                    data-field="bendera" placeholder="Panama"></div>
+                <div class="form-group col-span-2"><label class="form-label">Jenis Muatan *</label>
+                  <select class="form-input" data-field="jenis_muatan">
+                    <option value="">Pilih Jenis Muatan</option>
+                    <option>General Cargo / Barang Umum</option>
+                    <option>Container</option>
+                    <option>Break Bulk</option>
+                    <option>Project Cargo</option>
+                    <option>Steel / Besi</option>
+                    <option>Kayu / Timber</option>
+                    <option>Semen / Cement</option>
+                    <option>Beras / Rice</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div class="form-group col-span-2"><label class="form-label">Keterangan Muatan</label><input type="text"
+                    class="form-input" data-field="ket_muatan" placeholder="Detail tambahan tentang muatan..."></div>
+              </div>
+            </div>
+
+            <!-- SPOB Form -->
+            <div id="form_spob" class="ship-form hidden">
+              <div class="bg-amber-50 rounded-lg p-4 mb-4">
+                <h4 class="font-semibold text-amber-800 mb-1">🛢️ Data Kapal SPOB</h4>
+                <p class="text-xs text-amber-600">Self-Propelled Oil Barge — kapal tangki minyak bermesin sendiri</p>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="form-group"><label class="form-label">Nama Kapal *</label><input type="text"
+                    class="form-input" data-field="nama_kapal" placeholder="SPOB Tanjung Mas"></div>
+                <div class="form-group"><label class="form-label">IMO Number</label><input type="text"
+                    class="form-input" data-field="imo" placeholder="IMO 1234567"></div>
+                <div class="form-group"><label class="form-label">GT (Gross Tonnage) *</label><input type="number"
+                    class="form-input" data-field="gt" placeholder="3500"></div>
+                <div class="form-group"><label class="form-label">DWT (Deadweight Tonnage)</label><input type="number"
+                    class="form-input" data-field="dwt" placeholder="5000"></div>
+                <div class="form-group"><label class="form-label">LOA (Length Overall) m *</label><input type="number"
+                    step="0.1" class="form-input" data-field="loa" placeholder="75"></div>
+                <div class="form-group"><label class="form-label">Beam (Lebar) m</label><input type="number" step="0.1"
+                    class="form-input" data-field="beam" placeholder="16"></div>
+                <div class="form-group"><label class="form-label">Draft (Sarat Air) m *</label><input type="number"
+                    step="0.1" class="form-input" data-field="draft" placeholder="4.5"></div>
+                <div class="form-group"><label class="form-label">Bendera *</label><input type="text" class="form-input"
+                    data-field="bendera" placeholder="Indonesia"></div>
+                <div class="form-group"><label class="form-label">Kapasitas Tangki (KL)</label><input type="number"
+                    class="form-input" data-field="kapasitas_tangki" placeholder="5000"></div>
+                <div class="form-group"><label class="form-label">Jenis Muatan Cair *</label>
+                  <select class="form-input" data-field="jenis_muatan">
+                    <option value="">Pilih Jenis</option>
+                    <option>BBM / Fuel Oil</option>
+                    <option>Solar / Diesel</option>
+                    <option>CPO (Crude Palm Oil)</option>
+                    <option>Chemical / Kimia Cair</option>
+                    <option>Aspal Cair</option>
+                    <option>LPG</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div class="form-group col-span-2"><label class="form-label">Keterangan</label><input type="text"
+                    class="form-input" data-field="ket_muatan" placeholder="Detail muatan cair..."></div>
+              </div>
+            </div>
+
+            <!-- Kapal Penumpang Form -->
+            <div id="form_penumpang" class="ship-form hidden">
+              <div class="bg-green-50 rounded-lg p-4 mb-4">
+                <h4 class="font-semibold text-green-800 mb-1">⛴️ Data Kapal Penumpang</h4>
+                <p class="text-xs text-green-600">Kapal angkutan penumpang</p>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="form-group"><label class="form-label">Nama Kapal *</label><input type="text"
+                    class="form-input" data-field="nama_kapal" placeholder="KM Kelud"></div>
+                <div class="form-group"><label class="form-label">IMO Number</label><input type="text"
+                    class="form-input" data-field="imo" placeholder="IMO 1234567"></div>
+                <div class="form-group"><label class="form-label">GT (Gross Tonnage) *</label><input type="number"
+                    class="form-input" data-field="gt" placeholder="14000"></div>
+                <div class="form-group"><label class="form-label">DWT (Deadweight Tonnage)</label><input type="number"
+                    class="form-input" data-field="dwt" placeholder="6500"></div>
+                <div class="form-group"><label class="form-label">LOA (Length Overall) m *</label><input type="number"
+                    step="0.1" class="form-input" data-field="loa" placeholder="146"></div>
+                <div class="form-group"><label class="form-label">Beam (Lebar) m</label><input type="number" step="0.1"
+                    class="form-input" data-field="beam" placeholder="23.4"></div>
+                <div class="form-group"><label class="form-label">Draft (Sarat Air) m *</label><input type="number"
+                    step="0.1" class="form-input" data-field="draft" placeholder="5.9"></div>
+                <div class="form-group"><label class="form-label">Bendera *</label><input type="text" class="form-input"
+                    data-field="bendera" placeholder="Indonesia"></div>
+                <div class="form-group"><label class="form-label">Kapasitas Penumpang *</label><input type="number"
+                    class="form-input" data-field="kapasitas_penumpang" placeholder="1800"></div>
+                <div class="form-group"><label class="form-label">Jumlah Penumpang saat ini</label><input type="number"
+                    class="form-input" data-field="jml_penumpang" placeholder="1200"></div>
+                <div class="form-group col-span-2"><label class="form-label">Keterangan</label><input type="text"
+                    class="form-input" data-field="ket_muatan" placeholder="Info tambahan penumpang..."></div>
+              </div>
+            </div>
+
+            <!-- Ferry Form -->
+            <div id="form_ferry" class="ship-form hidden">
+              <div class="bg-teal-50 rounded-lg p-4 mb-4">
+                <h4 class="font-semibold text-teal-800 mb-1">🚢 Data Kapal Ferry</h4>
+                <p class="text-xs text-teal-600">Kapal penyeberangan penumpang dan kendaraan</p>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="form-group"><label class="form-label">Nama Kapal *</label><input type="text"
+                    class="form-input" data-field="nama_kapal" placeholder="KMP Jatra III"></div>
+                <div class="form-group"><label class="form-label">IMO Number</label><input type="text"
+                    class="form-input" data-field="imo" placeholder="IMO 1234567"></div>
+                <div class="form-group"><label class="form-label">GT (Gross Tonnage) *</label><input type="number"
+                    class="form-input" data-field="gt" placeholder="5500"></div>
+                <div class="form-group"><label class="form-label">DWT (Deadweight Tonnage)</label><input type="number"
+                    class="form-input" data-field="dwt" placeholder="2200"></div>
+                <div class="form-group"><label class="form-label">LOA (Length Overall) m *</label><input type="number"
+                    step="0.1" class="form-input" data-field="loa" placeholder="92"></div>
+                <div class="form-group"><label class="form-label">Beam (Lebar) m</label><input type="number" step="0.1"
+                    class="form-input" data-field="beam" placeholder="18"></div>
+                <div class="form-group"><label class="form-label">Draft (Sarat Air) m *</label><input type="number"
+                    step="0.1" class="form-input" data-field="draft" placeholder="3.8"></div>
+                <div class="form-group"><label class="form-label">Bendera *</label><input type="text" class="form-input"
+                    data-field="bendera" placeholder="Indonesia"></div>
+                <div class="form-group"><label class="form-label">Kapasitas Penumpang</label><input type="number"
+                    class="form-input" data-field="kapasitas_penumpang" placeholder="500"></div>
+                <div class="form-group"><label class="form-label">Kapasitas Kendaraan</label><input type="number"
+                    class="form-input" data-field="kapasitas_kendaraan" placeholder="40"></div>
+                <div class="form-group"><label class="form-label">Rute Ferry</label><input type="text"
+                    class="form-input" data-field="rute_ferry" placeholder="Merak - Bakauheni"></div>
+                <div class="form-group"><label class="form-label">Keterangan</label><input type="text"
+                    class="form-input" data-field="ket_muatan" placeholder="Info tambahan..."></div>
+              </div>
+            </div>
+
+            <!-- Tugboat + Workbarge Form (2 vessel forms) -->
+            <div id="form_tug_workbarge" class="ship-form hidden">
+              <!-- Tugboat -->
+              <div class="bg-orange-50 rounded-lg p-4 mb-4">
+                <h4 class="font-semibold text-orange-800 mb-1">🚧 Data Tugboat + Workbarge</h4>
+                <p class="text-xs text-orange-600">Isikan data kedua kapal secara terpisah di bawah ini</p>
+              </div>
+              <div class="border-2 border-orange-200 rounded-lg p-4 mb-4">
+                <h5 class="font-semibold text-slate-800 mb-3 flex items-center gap-2"><span
+                    class="bg-orange-500 text-white text-xs px-2 py-0.5 rounded">1</span> Data Tugboat</h5>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="form-group"><label class="form-label">Nama Tugboat *</label><input type="text"
+                      class="form-input" data-field="nama_kapal" placeholder="TB Samudra Jaya"></div>
+                  <div class="form-group"><label class="form-label">IMO Number</label><input type="text"
+                      class="form-input" data-field="imo" placeholder="IMO 1234567"></div>
+                  <div class="form-group"><label class="form-label">GT *</label><input type="number" class="form-input"
+                      data-field="gt" placeholder="300"></div>
+                  <div class="form-group"><label class="form-label">LOA m *</label><input type="number" step="0.1"
+                      class="form-input" data-field="loa" placeholder="32"></div>
+                  <div class="form-group"><label class="form-label">Draft m *</label><input type="number" step="0.1"
+                      class="form-input" data-field="draft" placeholder="3.5"></div>
+                  <div class="form-group"><label class="form-label">Tenaga Mesin (HP)</label><input type="number"
+                      class="form-input" data-field="hp_tug" placeholder="3200"></div>
+                  <div class="form-group"><label class="form-label">Bollard Pull (Ton)</label><input type="number"
+                      class="form-input" data-field="bollard_pull" placeholder="45"></div>
+                  <div class="form-group"><label class="form-label">Bendera *</label><input type="text"
+                      class="form-input" data-field="bendera" placeholder="Indonesia"></div>
+                </div>
+              </div>
+              <div class="border-2 border-yellow-200 rounded-lg p-4">
+                <h5 class="font-semibold text-slate-800 mb-3 flex items-center gap-2"><span
+                    class="bg-yellow-500 text-white text-xs px-2 py-0.5 rounded">2</span> Data Workbarge</h5>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="form-group"><label class="form-label">Nama Workbarge *</label><input type="text"
+                      class="form-input" data-field="nama_barge" placeholder="WB Karya 01"></div>
+                  <div class="form-group"><label class="form-label">GT</label><input type="number" class="form-input"
+                      data-field="gt_barge" placeholder="2500"></div>
+                  <div class="form-group"><label class="form-label">LOA m *</label><input type="number" step="0.1"
+                      class="form-input" data-field="loa_barge" placeholder="76"></div>
+                  <div class="form-group"><label class="form-label">Beam m</label><input type="number" step="0.1"
+                      class="form-input" data-field="beam_barge" placeholder="24"></div>
+                  <div class="form-group"><label class="form-label">Draft m *</label><input type="number" step="0.1"
+                      class="form-input" data-field="draft_barge" placeholder="4.2"></div>
+                  <div class="form-group"><label class="form-label">Jenis Pekerjaan</label>
+                    <select class="form-input" data-field="jenis_pekerjaan_wb">
+                      <option value="">Pilih Jenis</option>
+                      <option>Crane Barge / Lifting</option>
+                      <option>Pipe Laying</option>
+                      <option>Accommodation Barge</option>
+                      <option>Construction</option>
+                      <option>Dredging Support</option>
+                      <option>Lainnya</option>
+                    </select>
+                  </div>
+                  <div class="form-group col-span-2"><label class="form-label">Keterangan Muatan /
+                      Pekerjaan</label><input type="text" class="form-input" data-field="ket_muatan"
+                      placeholder="Detail pekerjaan workbarge..."></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tugboat + Barge Form (2 vessel forms) -->
+            <div id="form_tug_barge" class="ship-form hidden">
+              <div class="bg-indigo-50 rounded-lg p-4 mb-4">
+                <h4 class="font-semibold text-indigo-800 mb-1">📦 Data Tugboat + Barge</h4>
+                <p class="text-xs text-indigo-600">Isikan data kedua kapal secara terpisah di bawah ini</p>
+              </div>
+              <div class="border-2 border-indigo-200 rounded-lg p-4 mb-4">
+                <h5 class="font-semibold text-slate-800 mb-3 flex items-center gap-2"><span
+                    class="bg-indigo-500 text-white text-xs px-2 py-0.5 rounded">1</span> Data Tugboat</h5>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="form-group"><label class="form-label">Nama Tugboat *</label><input type="text"
+                      class="form-input" data-field="nama_kapal" placeholder="TB Bahari Utama"></div>
+                  <div class="form-group"><label class="form-label">IMO Number</label><input type="text"
+                      class="form-input" data-field="imo" placeholder="IMO 1234567"></div>
+                  <div class="form-group"><label class="form-label">GT *</label><input type="number" class="form-input"
+                      data-field="gt" placeholder="250"></div>
+                  <div class="form-group"><label class="form-label">LOA m *</label><input type="number" step="0.1"
+                      class="form-input" data-field="loa" placeholder="30"></div>
+                  <div class="form-group"><label class="form-label">Draft m *</label><input type="number" step="0.1"
+                      class="form-input" data-field="draft" placeholder="3.2"></div>
+                  <div class="form-group"><label class="form-label">Tenaga Mesin (HP)</label><input type="number"
+                      class="form-input" data-field="hp_tug" placeholder="2400"></div>
+                  <div class="form-group"><label class="form-label">Bollard Pull (Ton)</label><input type="number"
+                      class="form-input" data-field="bollard_pull" placeholder="35"></div>
+                  <div class="form-group"><label class="form-label">Bendera *</label><input type="text"
+                      class="form-input" data-field="bendera" placeholder="Indonesia"></div>
+                </div>
+              </div>
+              <div class="border-2 border-purple-200 rounded-lg p-4">
+                <h5 class="font-semibold text-slate-800 mb-3 flex items-center gap-2"><span
+                    class="bg-purple-500 text-white text-xs px-2 py-0.5 rounded">2</span> Data Barge</h5>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="form-group"><label class="form-label">Nama Barge *</label><input type="text"
+                      class="form-input" data-field="nama_barge" placeholder="BG Muatan Sejahtera"></div>
+                  <div class="form-group"><label class="form-label">GT</label><input type="number" class="form-input"
+                      data-field="gt_barge" placeholder="3500"></div>
+                  <div class="form-group"><label class="form-label">LOA m *</label><input type="number" step="0.1"
+                      class="form-input" data-field="loa_barge" placeholder="91"></div>
+                  <div class="form-group"><label class="form-label">Beam m</label><input type="number" step="0.1"
+                      class="form-input" data-field="beam_barge" placeholder="27"></div>
+                  <div class="form-group"><label class="form-label">Draft m *</label><input type="number" step="0.1"
+                      class="form-input" data-field="draft_barge" placeholder="5.5"></div>
+                  <div class="form-group"><label class="form-label">Jenis Muatan</label>
+                    <select class="form-input" data-field="jenis_muatan_barge">
+                      <option value="">Pilih Jenis</option>
+                      <option>Batubara / Coal</option>
+                      <option>Pasir / Sand</option>
+                      <option>Nikel / Nickel Ore</option>
+                      <option>Besi / Iron Ore</option>
+                      <option>CPO (Crude Palm Oil)</option>
+                      <option>Kayu Log / Timber</option>
+                      <option>Alat Berat / Heavy Equipment</option>
+                      <option>Lainnya</option>
+                    </select>
+                  </div>
+                  <div class="form-group col-span-2"><label class="form-label">Keterangan Muatan</label><input
+                      type="text" class="form-input" data-field="ket_muatan" placeholder="Detail muatan barge..."></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== STEP 2: Jenis Layanan ========== -->
+        <div class="step-panel" id="panel2">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Jenis Layanan</h3>
+          <p class="text-sm text-slate-500 mb-5">Pilih jenis layanan dan lokasi pelayanan yang dibutuhkan</p>
+
+          <div class="grid grid-cols-1 gap-5">
+            <!-- Jenis Layanan -->
             <div class="form-group">
-              <label class="form-label">Pilih Kapal</label>
-              <select class="form-select" id="vesselSelect" onchange="handleVesselSelection()">
-                <option value="">-- Pilih dari kapal tersimpan --</option>
-                <option value="new">+ Tambah Kapal Baru</option>
+              <label class="form-label font-semibold">Jenis Layanan Pemanduan *</label>
+              <select class="form-input" id="jenisLayanan">
+                <option value="">Pilih Jenis Layanan</option>
+                <option value="Pemanduan">Pemanduan</option>
+                <option value="Penundaan">Penundaan</option>
+                <option value="Pemanduan + Penundaan">Pemanduan + Penundaan</option>
               </select>
             </div>
 
-            <!-- New Vessel Form (hidden by default) -->
-            <div id="newVesselForm" class="hidden mt-4 p-4 bg-slate-50 rounded-lg">
-              <div class="flex items-center gap-2 mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-indigo-600" fill="none" viewBox="0 0 24 24"
-                  stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                </svg>
-                <h4 class="font-semibold text-slate-800">Data Kapal Baru</h4>
-              </div>
+            <!-- Jenis Pergerakan -->
+            <div class="form-group">
+              <label class="form-label font-semibold">Jenis Pergerakan *</label>
+              <select class="form-input" id="jenisPergerakan">
+                <option value="">Pilih Jenis Pergerakan</option>
+                <option value="Enter">Enter (Masuk)</option>
+                <option value="Exit">Exit (Keluar)</option>
+              </select>
+            </div>
 
+            <!-- Lokasi Pelayanan (Multiple selection chips) -->
+            <div class="form-group">
+              <label class="form-label font-semibold">Lokasi Pelayanan *</label>
+              <p class="text-xs text-slate-500 mb-2">Pilih satu atau lebih lokasi</p>
+              <div class="flex flex-wrap gap-3" id="lokasiPelayanan">
+                <div class="loc-chip" onclick="toggleLocation(this)" data-value="Jembatan Mahkota">
+                  📍 Jembatan Mahkota
+                </div>
+                <div class="loc-chip" onclick="toggleLocation(this)" data-value="Muara Berau / Tanjung Una">
+                  📍 Muara Berau / Tanjung Una
+                </div>
+                <div class="loc-chip" onclick="toggleLocation(this)" data-value="Tanjung Dewa">
+                  📍 Tanjung Dewa
+                </div>
+              </div>
+            </div>
+
+            <!-- Layanan Pelabuhan -->
+            <div class="form-group">
+              <label class="form-label font-semibold">Apakah memerlukan layanan pelabuhan?</label>
+              <div class="flex gap-4 mt-1">
+                <label
+                  class="flex items-center gap-2 cursor-pointer p-3 border-2 rounded-lg hover:bg-slate-50 transition-colors"
+                  id="portYesLabel">
+                  <input type="radio" name="needPort" value="ya" class="form-radio" onchange="togglePortService()">
+                  <span class="font-medium">Ya, butuh layanan pelabuhan</span>
+                </label>
+                <label
+                  class="flex items-center gap-2 cursor-pointer p-3 border-2 rounded-lg hover:bg-slate-50 transition-colors"
+                  id="portNoLabel">
+                  <input type="radio" name="needPort" value="tidak" class="form-radio" onchange="togglePortService()"
+                    checked>
+                  <span class="font-medium">Tidak</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Layanan Pelabuhan Detail (hidden) -->
+            <div id="portServiceForm" class="hidden p-4 bg-amber-50 rounded-lg border-2 border-amber-200">
+              <h4 class="font-semibold text-amber-800 mb-3">🏗️ Detail Layanan Pelabuhan</h4>
               <div class="grid grid-cols-2 gap-4">
                 <div class="form-group">
-                  <label class="form-label">Nama Kapal *</label>
-                  <input type="text" class="form-input" id="vesselName" required>
+                  <label class="form-label">Nama Pelabuhan *</label>
+                  <input type="text" class="form-input" id="namaPelabuhan" placeholder="Pelabuhan Samarinda">
                 </div>
                 <div class="form-group">
-                  <label class="form-label">IMO/MMSI</label>
-                  <input type="text" class="form-input" id="vesselImo">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">GT (Gross Tonnage) *</label>
-                  <input type="number" class="form-input" id="vesselGt" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">LOA (Length Overall)</label>
-                  <input type="number" class="form-input" id="vesselLoa">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Draft</label>
-                  <input type="number" step="0.1" class="form-input" id="vesselDraft">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Bendera *</label>
-                  <input type="text" class="form-input" id="vesselFlag" required>
-                </div>
-                <div class="form-group col-span-2">
-                  <label class="form-label">Jenis Kapal</label>
-                  <select class="form-select" id="vesselType">
-                    <option value="Container">Container</option>
-                    <option value="Bulk Carrier">Bulk Carrier</option>
-                    <option value="Tanker">Tanker</option>
-                    <option value="General Cargo">General Cargo</option>
-                    <option value="Other">Lainnya</option>
+                  <label class="form-label">Jenis Gerakan *</label>
+                  <select class="form-input" id="gerakanPelabuhan">
+                    <option value="">Pilih Jenis Gerakan</option>
+                    <option value="In">In (Masuk Pelabuhan)</option>
+                    <option value="Out">Out (Keluar Pelabuhan)</option>
                   </select>
                 </div>
-                <div class="col-span-2">
-                  <label class="flex items-center gap-2">
-                    <input type="checkbox" id="saveVessel" class="form-checkbox">
-                    <span class="text-sm text-slate-700">Simpan kapal ini untuk pemesanan selanjutnya</span>
-                  </label>
-                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Step 2: Service Details -->
-          <div class="mb-8">
-            <h3 class="text-lg font-semibold text-slate-800 mb-4">2. Detail Layanan</h3>
+        <!-- ========== STEP 3: Kontak & Pelabuhan ========== -->
+        <div class="step-panel" id="panel3">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Kontak & Informasi Pelabuhan</h3>
+          <p class="text-sm text-slate-500 mb-5">Informasi pelabuhan keberangkatan, tujuan, dan kontak kapten</p>
 
-            <div class="grid grid-cols-2 gap-4">
-              <div class="form-group col-span-2">
-                <label class="form-label">Jenis Layanan *</label>
-                <div class="flex gap-4">
-                  <label class="flex items-center gap-2 cursor-pointer p-3 border rounded-lg hover:bg-slate-50 flex-1">
-                    <input type="radio" name="serviceType" value="Pemanduan" class="form-radio" checked
-                      onchange="toggleTugboatSection()">
-                    <div>
-                      <p class="font-medium">Pemanduan Saja</p>
-                      <p class="text-xs text-slate-500">Jasa pandu kapal</p>
-                    </div>
-                  </label>
-                  <label class="flex items-center gap-2 cursor-pointer p-3 border rounded-lg hover:bg-slate-50 flex-1">
-                    <input type="radio" name="serviceType" value="Pemanduan + Penundaan" class="form-radio"
-                      onchange="toggleTugboatSection()">
-                    <div>
-                      <p class="font-medium">Pemanduan + Penundaan</p>
-                      <p class="text-xs text-slate-500">Termasuk tugboat</p>
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Jenis Pergerakan *</label>
-                <select class="form-select" required>
-                  <option value="Inbound">Inbound (Masuk)</option>
-                  <option value="Outbound">Outbound (Keluar)</option>
-                  <option value="Shifting">Shifting (Pindah Dermaga)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">ETA/ETD *</label>
-                <input type="datetime-local" class="form-input" required>
-              </div>
-
-              <div class="form-group col-span-2">
-                <label class=" form-label">Lokasi (Opsional)</label>
-                <input type="text" class="form-input" placeholder="Contoh: Dermaga 3 → Dermaga 5">
-              </div>
-
-              <div class="form-group col-span-2">
-                <label class="form-label">Catatan Agen</label>
-                <textarea class="form-input" rows="3"
-                  placeholder="Informasi tambahan atau permintaan khusus"></textarea>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 3: Tugboat Requirements (conditional) -->
-          <div id="tugboatSection" class="hidden mb-8">
-            <h3 class="text-lg font-semibold text-slate-800 mb-4">3. Kebutuhan Penundaan</h3>
-
+          <div class="grid grid-cols-2 gap-5">
             <div class="form-group">
-              <label class="form-label">Kebutuhan Tugboat</label>
-              <div class="flex gap-4">
-                <label class="flex items-center gap-2">
-                  <input type="radio" name="tugboatType" value="auto" class="form-radio" checked>
-                  <span>Auto (ditentukan admin)</span>
-                </label>
-                <label class="flex items-center gap-2">
-                  <input type="radio" name="tugboatType" value="manual" class="form-radio">
-                  <span>Manual request</span>
-                </label>
-              </div>
+              <label class="form-label font-semibold">Port Keberangkatan *</label>
+              <input type="text" class="form-input" id="portAsal" placeholder="Pelabuhan Samarinda">
             </div>
-
             <div class="form-group">
-              <label class="form-label">Catatan Penundaan</label>
-              <textarea class="form-input" rows="2" placeholder="Contoh: Manuver khusus, kondisi cuaca, dll"></textarea>
+              <label class="form-label font-semibold">Port Tujuan *</label>
+              <input type="text" class="form-input" id="portTujuan" placeholder="Pelabuhan Balikpapan">
+            </div>
+            <div class="form-group col-span-2">
+              <label class="form-label font-semibold">Estimasi Tanggal & Waktu Keberangkatan dari Pelabuhan Asal
+                *</label>
+              <input type="datetime-local" class="form-input" id="etdAsal">
+            </div>
+            <div class="form-group">
+              <label class="form-label font-semibold">Nama Captain *</label>
+              <input type="text" class="form-input" id="namaCaptain" placeholder="Capt. Budi Santoso">
+            </div>
+            <div class="form-group">
+              <label class="form-label font-semibold">Kontak Captain *</label>
+              <input type="tel" class="form-input" id="kontakCaptain" placeholder="081234567890">
             </div>
           </div>
+        </div>
 
-          <!-- Submit -->
-          <div class="flex justify-end gap-3 pt-4 border-t">
-            <a href="booking-list.html" class="btn btn-outline">Batal</a>
-            <button type="submit" class="btn btn-primary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-              </svg>
-              Submit Pemesanan
-            </button>
+        <!-- ========== STEP 4: Rangkuman ========== -->
+        <div class="step-panel" id="panel4">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Rangkuman Pemesanan</h3>
+          <p class="text-sm text-slate-500 mb-5">Periksa kembali semua data sebelum mengirim pemesanan</p>
+
+          <!-- Ship Summary -->
+          <div class="bg-sky-50 rounded-lg p-4 mb-4">
+            <h4 class="font-semibold text-sky-800 mb-2">🚢 Informasi Kapal</h4>
+            <div id="summaryShip"></div>
           </div>
-        </form>
+
+          <!-- Service Summary -->
+          <div class="bg-amber-50 rounded-lg p-4 mb-4">
+            <h4 class="font-semibold text-amber-800 mb-2">📋 Layanan</h4>
+            <div id="summaryService"></div>
+          </div>
+
+          <!-- Contact Summary -->
+          <div class="bg-green-50 rounded-lg p-4 mb-4">
+            <h4 class="font-semibold text-green-800 mb-2">📞 Kontak & Pelabuhan</h4>
+            <div id="summaryContact"></div>
+          </div>
+
+          <!-- Catatan Tambahan -->
+          <div class="form-group mt-4">
+            <label class="form-label font-semibold">Catatan Tambahan</label>
+            <textarea class="form-input" rows="3" id="catatanTambahan"
+              placeholder="Catatan atau informasi tambahan untuk pemesanan ini..."></textarea>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between items-center pt-5 mt-6 border-t border-slate-200">
+          <button type="button" class="btn btn-outline hidden" id="btnPrev" onclick="prevStep()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            Sebelumnya
+          </button>
+          <div class="flex-1"></div>
+          <button type="button" class="btn btn-primary" id="btnNext" onclick="nextStep()">
+            Selanjutnya
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button type="button" class="btn btn-primary hidden" id="btnSubmit" onclick="submitBooking()"
+            style="background: #10b981;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Submit Pemesanan
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -186,46 +732,226 @@
   <script src="../assets/js/components.js"></script>
   <script src="../assets/js/main.js"></script>
   <script>
-    // Populate vessel select
-    const vesselSelect = document.getElementById('vesselSelect');
-    const savedVessels = mockData.agenVessels.filter(v => v.status === 'Saved');
+    let currentStep = 1;
+    const totalSteps = 4;
+    let selectedShipType = '';
+    let selectedLocations = [];
 
-    savedVessels.forEach(vessel => {
-      const option = document.createElement('option');
-      option.value = vessel.id;
-      option.textContent = `${vessel.name} (GT: ${vessel.gt})`;
-      vesselSelect.insertBefore(option, vesselSelect.lastElementChild);
-    });
+    const shipTypeLabels = {
+      general_cargo: 'General Cargo',
+      spob: 'SPOB',
+      penumpang: 'Kapal Penumpang',
+      tug_workbarge: 'Tugboat + Workbarge',
+      tug_barge: 'Tugboat + Barge',
+      ferry: 'Ferry'
+    };
 
-    function handleVesselSelection() {
-      const select = document.getElementById('vesselSelect');
-      const newVesselForm = document.getElementById('newVesselForm');
+    // ===== Ship Type Selection =====
+    function selectShipType(type) {
+      selectedShipType = type;
+      // Highlight card
+      document.querySelectorAll('.ship-type-card').forEach(c => c.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
 
-      if (select.value === 'new') {
-        newVesselForm.classList.remove('hidden');
+      // Show dynamic form
+      document.getElementById('dynamicShipForm').classList.remove('hidden');
+      document.querySelectorAll('.ship-form').forEach(f => f.classList.add('hidden'));
+      const form = document.getElementById('form_' + type);
+      if (form) form.classList.remove('hidden');
+    }
+
+    // ===== Location Chips =====
+    function toggleLocation(chip) {
+      const val = chip.dataset.value;
+      chip.classList.toggle('selected');
+      if (chip.classList.contains('selected')) {
+        if (!selectedLocations.includes(val)) selectedLocations.push(val);
       } else {
-        newVesselForm.classList.add('hidden');
+        selectedLocations = selectedLocations.filter(l => l !== val);
       }
     }
 
-    function toggleTugboatSection() {
-      const serviceType = document.querySelector('input[name="serviceType"]:checked').value;
-      const tugboatSection = document.getElementById('tugboatSection');
-
-      if (serviceType === 'Pemanduan + Penundaan') {
-        tugboatSection.classList.remove('hidden');
-      } else {
-        tugboatSection.classList.add('hidden');
-      }
+    // ===== Port Service Toggle =====
+    function togglePortService() {
+      const val = document.querySelector('input[name="needPort"]:checked').value;
+      document.getElementById('portServiceForm').classList.toggle('hidden', val !== 'ya');
     }
 
-    document.getElementById('bookingForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      components.showToast('Pemesanan berhasil disubmit! Menunggu verifikasi admin.', 'success');
+    // ===== Step Navigation =====
+    function updateStepUI() {
+      // Panels
+      for (let i = 1; i <= totalSteps; i++) {
+        document.getElementById('panel' + i).classList.toggle('active', i === currentStep);
+      }
+      // Step indicators
+      for (let i = 1; i <= totalSteps; i++) {
+        const circle = document.getElementById('stepCircle' + i);
+        const label = document.getElementById('stepLabel' + i);
+        const line = document.getElementById('stepLine' + i);
+        circle.classList.remove('active', 'done');
+        label.classList.remove('active', 'done');
+        if (line) line.classList.remove('done');
+
+        if (i < currentStep) {
+          circle.classList.add('done');
+          circle.innerHTML = '✓';
+          label.classList.add('done');
+          if (line) line.classList.add('done');
+        } else if (i === currentStep) {
+          circle.classList.add('active');
+          circle.innerHTML = i;
+          label.classList.add('active');
+        } else {
+          circle.innerHTML = i;
+        }
+      }
+      // Buttons
+      document.getElementById('btnPrev').classList.toggle('hidden', currentStep === 1);
+      document.getElementById('btnNext').classList.toggle('hidden', currentStep === totalSteps);
+      document.getElementById('btnSubmit').classList.toggle('hidden', currentStep !== totalSteps);
+
+      // Build summary when reaching step 4
+      if (currentStep === 4) buildSummary();
+
+      // Scroll to top
+      document.querySelector('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function validateStep(step) {
+      if (step === 1) {
+        if (!selectedShipType) {
+          components.showToast('Silakan pilih jenis kapal terlebih dahulu', 'warning');
+          return false;
+        }
+        // Check required fields in the active ship form
+        const activeForm = document.getElementById('form_' + selectedShipType);
+        const reqFields = activeForm.querySelectorAll('[data-field="nama_kapal"], [data-field="gt"], [data-field="loa"], [data-field="draft"]');
+        for (const f of reqFields) {
+          if (!f.value.trim()) {
+            components.showToast('Mohon lengkapi field yang wajib diisi (*)', 'warning');
+            f.focus();
+            return false;
+          }
+        }
+        return true;
+      }
+      if (step === 2) {
+        if (!document.getElementById('jenisLayanan').value) {
+          components.showToast('Pilih jenis layanan pemanduan', 'warning');
+          return false;
+        }
+        if (!document.getElementById('jenisPergerakan').value) {
+          components.showToast('Pilih jenis pergerakan', 'warning');
+          return false;
+        }
+        if (selectedLocations.length === 0) {
+          components.showToast('Pilih minimal satu lokasi pelayanan', 'warning');
+          return false;
+        }
+        const needPort = document.querySelector('input[name="needPort"]:checked').value;
+        if (needPort === 'ya') {
+          if (!document.getElementById('namaPelabuhan').value.trim()) {
+            components.showToast('Isi nama pelabuhan', 'warning');
+            return false;
+          }
+          if (!document.getElementById('gerakanPelabuhan').value) {
+            components.showToast('Pilih jenis gerakan pelabuhan', 'warning');
+            return false;
+          }
+        }
+        return true;
+      }
+      if (step === 3) {
+        const fields = ['portAsal', 'portTujuan', 'etdAsal', 'namaCaptain', 'kontakCaptain'];
+        for (const id of fields) {
+          if (!document.getElementById(id).value.trim()) {
+            components.showToast('Mohon lengkapi semua field kontak & pelabuhan', 'warning');
+            document.getElementById(id).focus();
+            return false;
+          }
+        }
+        return true;
+      }
+      return true;
+    }
+
+    function nextStep() {
+      if (!validateStep(currentStep)) return;
+      if (currentStep < totalSteps) { currentStep++; updateStepUI(); }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) { currentStep--; updateStepUI(); }
+    }
+
+    // ===== Build Summary =====
+    function buildSummary() {
+      const activeForm = document.getElementById('form_' + selectedShipType);
+
+      // Ship Info
+      let shipHtml = `<div class="summary-row"><span class="summary-label">Jenis Kapal</span><span class="summary-value">${shipTypeLabels[selectedShipType]}</span></div>`;
+
+      const fieldLabels = {
+        nama_kapal: 'Nama Kapal', imo: 'IMO', gt: 'GT', dwt: 'DWT', loa: 'LOA (m)', beam: 'Beam (m)',
+        draft: 'Draft (m)', bendera: 'Bendera', jenis_muatan: 'Jenis Muatan', ket_muatan: 'Keterangan Muatan',
+        kapasitas_tangki: 'Kapasitas Tangki (KL)', kapasitas_penumpang: 'Kapasitas Penumpang',
+        jml_penumpang: 'Jumlah Penumpang', kapasitas_kendaraan: 'Kapasitas Kendaraan', rute_ferry: 'Rute Ferry',
+        hp_tug: 'Tenaga Mesin (HP)', bollard_pull: 'Bollard Pull (Ton)',
+        nama_barge: 'Nama Barge/Workbarge', gt_barge: 'GT Barge', loa_barge: 'LOA Barge (m)',
+        beam_barge: 'Beam Barge (m)', draft_barge: 'Draft Barge (m)', jenis_muatan_barge: 'Muatan Barge',
+        jenis_pekerjaan_wb: 'Jenis Pekerjaan WB'
+      };
+
+      if (activeForm) {
+        activeForm.querySelectorAll('[data-field]').forEach(el => {
+          const val = el.value.trim();
+          if (val) {
+            const label = fieldLabels[el.dataset.field] || el.dataset.field;
+            shipHtml += `<div class="summary-row"><span class="summary-label">${label}</span><span class="summary-value">${val}</span></div>`;
+          }
+        });
+      }
+      document.getElementById('summaryShip').innerHTML = shipHtml;
+
+      // Service Info
+      const layanan = document.getElementById('jenisLayanan').value;
+      const pergerakan = document.getElementById('jenisPergerakan').value;
+      const needPort = document.querySelector('input[name="needPort"]:checked').value;
+      let svcHtml = `
+        <div class="summary-row"><span class="summary-label">Jenis Layanan</span><span class="summary-value">${layanan}</span></div>
+        <div class="summary-row"><span class="summary-label">Jenis Pergerakan</span><span class="summary-value">${pergerakan}</span></div>
+        <div class="summary-row"><span class="summary-label">Lokasi Pelayanan</span><span class="summary-value">${selectedLocations.join(', ')}</span></div>
+      `;
+      if (needPort === 'ya') {
+        svcHtml += `
+          <div class="summary-row"><span class="summary-label">Layanan Pelabuhan</span><span class="summary-value">Ya</span></div>
+          <div class="summary-row"><span class="summary-label">Nama Pelabuhan</span><span class="summary-value">${document.getElementById('namaPelabuhan').value}</span></div>
+          <div class="summary-row"><span class="summary-label">Gerakan Pelabuhan</span><span class="summary-value">${document.getElementById('gerakanPelabuhan').value}</span></div>
+        `;
+      } else {
+        svcHtml += `<div class="summary-row"><span class="summary-label">Layanan Pelabuhan</span><span class="summary-value">Tidak</span></div>`;
+      }
+      document.getElementById('summaryService').innerHTML = svcHtml;
+
+      // Contact & Port
+      const etd = document.getElementById('etdAsal').value;
+      const etdFormatted = etd ? new Date(etd).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' }) : '-';
+      document.getElementById('summaryContact').innerHTML = `
+        <div class="summary-row"><span class="summary-label">Port Keberangkatan</span><span class="summary-value">${document.getElementById('portAsal').value}</span></div>
+        <div class="summary-row"><span class="summary-label">Port Tujuan</span><span class="summary-value">${document.getElementById('portTujuan').value}</span></div>
+        <div class="summary-row"><span class="summary-label">Estimasi Keberangkatan</span><span class="summary-value">${etdFormatted}</span></div>
+        <div class="summary-row"><span class="summary-label">Nama Captain</span><span class="summary-value">${document.getElementById('namaCaptain').value}</span></div>
+        <div class="summary-row"><span class="summary-label">Kontak Captain</span><span class="summary-value">${document.getElementById('kontakCaptain').value}</span></div>
+      `;
+    }
+
+    // ===== Submit =====
+    function submitBooking() {
+      components.showToast('Pemesanan berhasil disubmit! Menunggu verifikasi admin. ✅', 'success');
       setTimeout(() => {
         window.location.href = 'booking-list.html';
       }, 1500);
-    });
+    }
   </script>
 </body>
 

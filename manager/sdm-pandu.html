@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDM Pandu - TBS Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">SDM Kapten Pandu</h1>
+
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-800">SDM Kapten Pandu</h2>
+          <p class="text-slate-500 text-sm mt-1">Kelola data kapten pandu dan sertifikasi</p>
+        </div>
+        <button class="btn btn-primary" onclick="components.showModal('addPanduModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Tambah Kapten Pandu
+        </button>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div class="card border-l-4 border-sky-500">
+          <p class="text-sm text-slate-500">Total SDM Pandu</p>
+          <p class="text-2xl font-bold text-slate-800">4</p>
+        </div>
+        <div class="card border-l-4 border-green-500">
+          <p class="text-sm text-slate-500">Aktif</p>
+          <p class="text-2xl font-bold text-green-600">3</p>
+        </div>
+        <div class="card border-l-4 border-amber-500">
+          <p class="text-sm text-slate-500">Cuti</p>
+          <p class="text-2xl font-bold text-amber-600">1</p>
+        </div>
+        <div class="card border-l-4 border-violet-500">
+          <p class="text-sm text-slate-500">Senior / Junior</p>
+          <p class="text-2xl font-bold text-violet-600">3 / 1</p>
+        </div>
+      </div>
+
+      <!-- SDM Pandu Table -->
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>NIP</th>
+                <th>Sertifikasi</th>
+                <th>Level</th>
+                <th>Status</th>
+                <th>Kontak</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="sdmPanduTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Pandu Modal -->
+  <div id="addPanduModal" class="modal-overlay hidden">
+    <div class="modal" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3>Tambah Kapten Pandu</h3>
+        <button data-modal-close="addPanduModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap</label>
+          <input type="text" class="form-input" placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="form-group">
+          <label class="form-label">NIP</label>
+          <input type="text" class="form-input" placeholder="Masukkan NIP">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="email@tbs.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kontak</label>
+          <input type="tel" class="form-input" placeholder="08xxxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sertifikasi</label>
+          <select class="form-input">
+            <option>Pandu Tingkat 1</option>
+            <option>Pandu Tingkat 2</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Level</label>
+          <select class="form-input">
+            <option>Senior</option>
+            <option>Junior</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="addPanduModal">Batal</button>
+        <button class="btn btn-primary" onclick="addPandu()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function populateSDMTable() {
+      const tbody = document.getElementById('sdmPanduTable');
+      tbody.innerHTML = mockData.kaptenPandu.map(p => `
+        <tr>
+          <td class="font-medium text-sky-600">${p.id}</td>
+          <td class="font-medium">${p.nama}</td>
+          <td class="text-sm text-slate-600">${p.nip}</td>
+          <td class="text-sm">${p.sertifikasi}</td>
+          <td><span class="badge ${p.level === 'Senior' ? 'badge-info' : 'badge-secondary'}">${p.level}</span></td>
+          <td><span class="badge ${helpers.getStatusBadge(p.status)}">${p.status}</span></td>
+          <td class="text-sm text-slate-600">${p.kontak}</td>
+          <td>
+            <div class="flex gap-2">
+              <button class="btn btn-outline btn-sm" onclick="editPandu('${p.id}')">Edit</button>
+              <button class="btn btn-outline btn-sm" style="color: #EF4444; border-color: #FCA5A5;" onclick="deletePandu('${p.id}')">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function editPandu(id) {
+      components.showToast('Membuka form edit pandu...', 'success');
+    }
+    function deletePandu(id) {
+      app.confirm('Hapus data pandu ini?', () => {
+        components.showToast('Data pandu berhasil dihapus!', 'success');
+      });
+    }
+    function addPandu() {
+      components.showToast('Kapten Pandu berhasil ditambahkan!', 'success');
+      components.hideModal('addPanduModal');
+    }
+
+    populateSDMTable();
+  </script>
+</body>
+
+</html>

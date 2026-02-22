@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar SDM Pandu - TBS Dispatcher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Daftar SDM Pandu</h1>
+
+      <!-- Header -->
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-800">Daftar SDM Pandu</h2>
+        <p class="text-slate-500 text-sm mt-1">Lihat status dan tugas kapten pandu saat ini (readonly)</p>
+      </div>
+
+      <!-- Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div class="card border-l-4 border-green-500">
+          <p class="text-sm text-slate-500">Tersedia</p>
+          <p class="text-2xl font-bold text-green-600">2</p>
+        </div>
+        <div class="card border-l-4 border-sky-500">
+          <p class="text-sm text-slate-500">Sedang Bertugas</p>
+          <p class="text-2xl font-bold text-sky-600">1</p>
+        </div>
+        <div class="card border-l-4 border-amber-500">
+          <p class="text-sm text-slate-500">Cuti</p>
+          <p class="text-2xl font-bold text-amber-600">1</p>
+        </div>
+        <div class="card border-l-4 border-slate-400">
+          <p class="text-sm text-slate-500">Total SDM</p>
+          <p class="text-2xl font-bold text-slate-800">4</p>
+        </div>
+      </div>
+
+      <!-- SDM Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card border-l-4 border-green-500">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h4 class="font-bold text-slate-800">Kpt. Budi Santoso</h4>
+              <p class="text-sm text-slate-500">Pandu Tingkat 1 • Senior</p>
+            </div>
+            <span class="badge badge-success">Tersedia</span>
+          </div>
+          <div class="text-sm text-slate-600 space-y-1">
+            <p><span class="font-medium">NIP:</span> 198501012010011001</p>
+            <p><span class="font-medium">Kontak:</span> 081234567890</p>
+            <p><span class="font-medium">Tugas Terakhir:</span> MV Ocean Glory (07 Feb, 14:00 - Selesai)</p>
+            <p><span class="font-medium">Tugas Minggu Ini:</span> 3 selesai</p>
+          </div>
+        </div>
+
+        <div class="card border-l-4 border-green-500">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h4 class="font-bold text-slate-800">Kpt. Agus Wijaya</h4>
+              <p class="text-sm text-slate-500">Pandu Tingkat 1 • Senior</p>
+            </div>
+            <span class="badge badge-success">Tersedia</span>
+          </div>
+          <div class="text-sm text-slate-600 space-y-1">
+            <p><span class="font-medium">NIP:</span> 199002152012011002</p>
+            <p><span class="font-medium">Kontak:</span> 081234567891</p>
+            <p><span class="font-medium">Tugas Terakhir:</span> MV Pacific Star (07 Feb, 16:30 - Selesai)</p>
+            <p><span class="font-medium">Tugas Minggu Ini:</span> 2 selesai</p>
+          </div>
+        </div>
+
+        <div class="card border-l-4 border-amber-500">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h4 class="font-bold text-slate-800">Kpt. Eko Prasetyo</h4>
+              <p class="text-sm text-slate-500">Pandu Tingkat 2 • Junior</p>
+            </div>
+            <span class="badge badge-warning">Cuti</span>
+          </div>
+          <div class="text-sm text-slate-600 space-y-1">
+            <p><span class="font-medium">NIP:</span> 199505202015011003</p>
+            <p><span class="font-medium">Kontak:</span> 081234567892</p>
+            <p><span class="font-medium">Cuti:</span> 05 Feb - 15 Feb 2024</p>
+            <p><span class="font-medium">Keterangan:</span> Cuti tahunan</p>
+          </div>
+        </div>
+
+        <div class="card border-l-4 border-sky-500">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h4 class="font-bold text-slate-800">Kpt. Rudi Hartono</h4>
+              <p class="text-sm text-slate-500">Pandu Tingkat 1 • Senior</p>
+            </div>
+            <span class="badge badge-info">Sedang Bertugas</span>
+          </div>
+          <div class="text-sm text-slate-600 space-y-1">
+            <p><span class="font-medium">NIP:</span> 198803102013011004</p>
+            <p><span class="font-medium">Kontak:</span> 081234567893</p>
+            <p class="text-sky-600 font-medium">📍 Sedang bertugas: MV Eastern Wind (Shifting, 08:00)</p>
+            <p><span class="font-medium">Tugas Minggu Ini:</span> 4 selesai, 1 aktif</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

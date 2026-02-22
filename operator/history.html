@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Operasi - TBS Operator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Riwayat Operasi</h1>
+
+      <!-- Header -->
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-800">Riwayat Operasi</h2>
+        <p class="text-slate-500 text-sm mt-1">Log operasi yang sudah diselesaikan</p>
+      </div>
+
+      <!-- Filter -->
+      <div class="card mb-6">
+        <div class="flex flex-wrap gap-4 items-center">
+          <div class="flex-1 min-w-[200px]">
+            <input type="text" class="form-input" placeholder="Cari nama kapal...">
+          </div>
+          <input type="date" class="form-input" style="width: auto;">
+          <select class="form-input" style="width: auto;">
+            <option value="">Semua Layanan</option>
+            <option>Pemanduan</option>
+            <option>Penundaan</option>
+            <option>Pemanduan + Penundaan</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- History Table -->
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Tugas</th>
+                <th>Kapal</th>
+                <th>Layanan</th>
+                <th>Kapten Pandu</th>
+                <th>Waktu Mulai</th>
+                <th>Waktu Selesai</th>
+                <th>Durasi</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="historyTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function populateHistory() {
+      const tbody = document.getElementById('historyTable');
+      const completed = mockData.kaptenTasks.filter(t => t.status === 'Completed');
+
+      tbody.innerHTML = completed.map(task => {
+        const start = new Date(task.startedAt);
+        const end = new Date(task.completedAt);
+        const durationMs = end - start;
+        const hours = Math.floor(durationMs / 3600000);
+        const minutes = Math.floor((durationMs % 3600000) / 60000);
+
+        return `
+          <tr>
+            <td class="font-medium text-sky-600">${task.id}</td>
+            <td class="font-medium">${task.vesselName}</td>
+            <td class="text-sm">${task.serviceType} • ${task.movementType}</td>
+            <td class="text-sm">Kpt. Budi Santoso</td>
+            <td class="text-sm">${helpers.formatDate(task.startedAt)}</td>
+            <td class="text-sm">${helpers.formatDate(task.completedAt)}</td>
+            <td class="text-sm font-medium">${hours}j ${minutes}m</td>
+            <td><span class="badge badge-success">Selesai</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    populateHistory();
+  </script>
+</body>
+
+</html>

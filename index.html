@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - TBS Admin</title>
+  <title>Login - TBS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,13 +23,13 @@
 </head>
 
 <body>
-  <div class="w-full max-w-md px-4">
+  <div class="w-full max-w-lg px-4">
     <!-- Logo Section -->
     <div class="text-center mb-8">
       <div class="flex justify-center mb-4">
         <img src="assets/img/logo.png" alt="TBS Logo" class="w-24 h-24">
       </div>
-      <h1 class="text-3xl font-bold text-white mb-2">TBS Admin</h1>
+      <h1 class="text-3xl font-bold text-white mb-2">TBS</h1>
       <p class="text-slate-300">Sistem Pemanduan & Penundaan Kapal</p>
     </div>
 
@@ -40,7 +40,7 @@
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="form-group">
           <label class="form-label">Email</label>
-          <input type="email" class="form-input" placeholder="admin@tbs.com" required value="admin@tbs.com">
+          <input type="email" class="form-input" placeholder="email@tbs.com" required value="admin@tbs.com">
         </div>
 
         <div class="form-group">
@@ -68,22 +68,43 @@
 
       <div class="mt-6 pt-6 border-t border-slate-200">
         <p class="text-sm text-slate-500 text-center mb-3 font-semibold">Demo Login Credentials:</p>
-        <div class="grid grid-cols-3 gap-3 text-xs">
-          <div class="bg-red-50 p-3 rounded-lg">
-            <p class="font-semibold text-red-700 mb-2">🔐 Admin</p>
-            <p class="text-slate-700"><span class="font-medium">Email:</span> admin@tbs.com</p>
-            <p class="text-slate-700"><span class="font-medium">Pass:</span> admin123</p>
-          </div>
-          <div class="bg-indigo-50 p-3 rounded-lg">
-            <p class="font-semibold text-indigo-700 mb-2">🚢 Agen</p>
-            <p class="text-slate-700"><span class="font-medium">Email:</span> agen@samudralines.com</p>
-            <p class="text-slate-700"><span class="font-medium">Pass:</span> agen123</p>
-          </div>
-          <div class="bg-sky-50 p-3 rounded-lg">
-            <p class="font-semibold text-sky-700 mb-2">👨‍✈️ Kapten</p>
-            <p class="text-slate-700"><span class="font-medium">Email:</span> kapten@tbs.com</p>
-            <p class="text-slate-700"><span class="font-medium">Pass:</span> kapten123</p>
-          </div>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <button onclick="fillCredentials('manager@tbs.com','manager123')"
+            class="bg-purple-50 hover:bg-purple-100 p-2.5 rounded-lg text-left transition-colors cursor-pointer border border-transparent hover:border-purple-200">
+            <p class="font-semibold text-purple-700 mb-1">👑 Manager</p>
+            <p class="text-slate-600">manager@tbs.com</p>
+            <p class="text-slate-600">manager123</p>
+          </button>
+          <button onclick="fillCredentials('admin@tbs.com','admin123')"
+            class="bg-red-50 hover:bg-red-100 p-2.5 rounded-lg text-left transition-colors cursor-pointer border border-transparent hover:border-red-200">
+            <p class="font-semibold text-red-700 mb-1">🔐 Admin</p>
+            <p class="text-slate-600">admin@tbs.com</p>
+            <p class="text-slate-600">admin123</p>
+          </button>
+          <button onclick="fillCredentials('dispatcher@tbs.com','dispatcher123')"
+            class="bg-amber-50 hover:bg-amber-100 p-2.5 rounded-lg text-left transition-colors cursor-pointer border border-transparent hover:border-amber-200">
+            <p class="font-semibold text-amber-700 mb-1">📋 Dispatcher</p>
+            <p class="text-slate-600">dispatcher@tbs.com</p>
+            <p class="text-slate-600">dispatcher123</p>
+          </button>
+          <button onclick="fillCredentials('operator@tbs.com','operator123')"
+            class="bg-cyan-50 hover:bg-cyan-100 p-2.5 rounded-lg text-left transition-colors cursor-pointer border border-transparent hover:border-cyan-200">
+            <p class="font-semibold text-cyan-700 mb-1">⚙️ Operator</p>
+            <p class="text-slate-600">operator@tbs.com</p>
+            <p class="text-slate-600">operator123</p>
+          </button>
+          <button onclick="fillCredentials('kapten@tbs.com','kapten123')"
+            class="bg-sky-50 hover:bg-sky-100 p-2.5 rounded-lg text-left transition-colors cursor-pointer border border-transparent hover:border-sky-200">
+            <p class="font-semibold text-sky-700 mb-1">👨‍✈️ Kapten</p>
+            <p class="text-slate-600">kapten@tbs.com</p>
+            <p class="text-slate-600">kapten123</p>
+          </button>
+          <button onclick="fillCredentials('agen@samudralines.com','agen123')"
+            class="bg-indigo-50 hover:bg-indigo-100 p-2.5 rounded-lg text-left transition-colors cursor-pointer border border-transparent hover:border-indigo-200">
+            <p class="font-semibold text-indigo-700 mb-1">🚢 Agen</p>
+            <p class="text-slate-600">agen@samudr...</p>
+            <p class="text-slate-600">agen123</p>
+          </button>
         </div>
       </div>
     </div>
@@ -97,6 +118,11 @@
   </div>
 
   <script>
+    function fillCredentials(email, password) {
+      document.querySelector('input[type="email"]').value = email;
+      document.querySelector('input[type="password"]').value = password;
+    }
+
     function handleLogin(event) {
       event.preventDefault();
 
@@ -109,13 +135,19 @@
       btn.innerHTML = '<span class="spinner" style="width: 20px; height: 20px; border-width: 2px;"></span> Memproses...';
 
       setTimeout(() => {
-        // Route based on email
-        if (email.includes('admin@tbs.com') && password === 'admin123') {
+        // Route based on credentials
+        if (email === 'manager@tbs.com' && password === 'manager123') {
+          window.location.href = 'manager/dashboard.html';
+        } else if (email === 'admin@tbs.com' && password === 'admin123') {
           window.location.href = 'admin/dashboard.html';
-        } else if (email.includes('agen@') && password === 'agen123') {
-          window.location.href = 'agen/dashboard.html';
+        } else if (email === 'dispatcher@tbs.com' && password === 'dispatcher123') {
+          window.location.href = 'dispatcher/dashboard.html';
+        } else if (email === 'operator@tbs.com' && password === 'operator123') {
+          window.location.href = 'operator/dashboard.html';
         } else if (email.includes('kapten@') && password === 'kapten123') {
           window.location.href = 'kapten/dashboard.html';
+        } else if (email.includes('agen@') && password === 'agen123') {
+          window.location.href = 'agen/dashboard.html';
         } else {
           alert('Email atau password salah!');
           btn.disabled = false;

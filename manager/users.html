@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengguna & RBAC - TBS Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Pengguna & RBAC</h1>
+
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-800">Manajemen Pengguna & Role</h2>
+          <p class="text-slate-500 text-sm mt-1">Kelola akses pengguna dan hak akses berdasarkan role</p>
+        </div>
+        <button class="btn btn-primary" onclick="components.showModal('addUserModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Tambah Pengguna
+        </button>
+      </div>
+
+      <!-- Role Summary Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
+        <div class="card text-center border-t-4 border-violet-500">
+          <p class="text-2xl font-bold text-slate-800">2</p>
+          <p class="text-xs text-slate-500 font-medium">Manager</p>
+        </div>
+        <div class="card text-center border-t-4 border-red-500">
+          <p class="text-2xl font-bold text-slate-800">3</p>
+          <p class="text-xs text-slate-500 font-medium">Admin</p>
+        </div>
+        <div class="card text-center border-t-4 border-amber-500">
+          <p class="text-2xl font-bold text-slate-800">3</p>
+          <p class="text-xs text-slate-500 font-medium">Dispatcher</p>
+        </div>
+        <div class="card text-center border-t-4 border-sky-500">
+          <p class="text-2xl font-bold text-slate-800">5</p>
+          <p class="text-xs text-slate-500 font-medium">Operator</p>
+        </div>
+        <div class="card text-center border-t-4 border-teal-500">
+          <p class="text-2xl font-bold text-slate-800">8</p>
+          <p class="text-xs text-slate-500 font-medium">Kapten</p>
+        </div>
+        <div class="card text-center border-t-4 border-indigo-500">
+          <p class="text-2xl font-bold text-slate-800">24</p>
+          <p class="text-xs text-slate-500 font-medium">Agen</p>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="card mb-6">
+        <div class="flex flex-wrap gap-4 items-center">
+          <div class="flex-1 min-w-[200px]">
+            <input type="text" class="form-input" placeholder="Cari nama, email, atau role...">
+          </div>
+          <select class="form-input" style="width: auto;">
+            <option value="">Semua Role</option>
+            <option>Manager</option>
+            <option>Admin</option>
+            <option>Dispatcher</option>
+            <option>Operator</option>
+            <option>Kapten</option>
+            <option>Agen</option>
+          </select>
+          <select class="form-input" style="width: auto;">
+            <option value="">Semua Status</option>
+            <option>Aktif</option>
+            <option>Non-Aktif</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Users Table -->
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Login Terakhir</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-medium">Ir. Surya Dharma</td>
+                <td class="text-sm text-slate-600">surya@tbs.com</td>
+                <td><span class="badge" style="background: #EDE9FE; color: #7C3AED;">Manager</span></td>
+                <td><span class="badge badge-success">Aktif</span></td>
+                <td class="text-sm text-slate-600">Hari ini, 10:30</td>
+                <td>
+                  <div class="flex gap-2">
+                    <button class="btn btn-outline btn-sm" onclick="editUser('USR-M01')">Edit</button>
+                    <button class="btn btn-outline btn-sm"
+                      style="color: #EF4444; border-color: #FCA5A5;">Nonaktifkan</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="font-medium">Admin Utama</td>
+                <td class="text-sm text-slate-600">admin@tbs.com</td>
+                <td><span class="badge" style="background: #FEE2E2; color: #DC2626;">Admin</span></td>
+                <td><span class="badge badge-success">Aktif</span></td>
+                <td class="text-sm text-slate-600">Hari ini, 12:00</td>
+                <td>
+                  <div class="flex gap-2">
+                    <button class="btn btn-outline btn-sm" onclick="editUser('USR-001')">Edit</button>
+                    <button class="btn btn-outline btn-sm"
+                      style="color: #EF4444; border-color: #FCA5A5;">Nonaktifkan</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="font-medium">Hendra Wijaya</td>
+                <td class="text-sm text-slate-600">hendra@tbs.com</td>
+                <td><span class="badge" style="background: #FEF3C7; color: #D97706;">Dispatcher</span></td>
+                <td><span class="badge badge-success">Aktif</span></td>
+                <td class="text-sm text-slate-600">Hari ini, 09:45</td>
+                <td>
+                  <div class="flex gap-2">
+                    <button class="btn btn-outline btn-sm" onclick="editUser('USR-D01')">Edit</button>
+                    <button class="btn btn-outline btn-sm"
+                      style="color: #EF4444; border-color: #FCA5A5;">Nonaktifkan</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="font-medium">Siti Rahayu</td>
+                <td class="text-sm text-slate-600">siti@tbs.com</td>
+                <td><span class="badge" style="background: #E0F2FE; color: #0284C7;">Operator</span></td>
+                <td><span class="badge badge-success">Aktif</span></td>
+                <td class="text-sm text-slate-600">Hari ini, 11:20</td>
+                <td>
+                  <div class="flex gap-2">
+                    <button class="btn btn-outline btn-sm" onclick="editUser('USR-O01')">Edit</button>
+                    <button class="btn btn-outline btn-sm"
+                      style="color: #EF4444; border-color: #FCA5A5;">Nonaktifkan</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="font-medium">Kapten Budi Santoso</td>
+                <td class="text-sm text-slate-600">budi.santoso@tbs.com</td>
+                <td><span class="badge" style="background: #CCFBF1; color: #0D9488;">Kapten</span></td>
+                <td><span class="badge badge-success">Aktif</span></td>
+                <td class="text-sm text-slate-600">Hari ini, 11:45</td>
+                <td>
+                  <div class="flex gap-2">
+                    <button class="btn btn-outline btn-sm" onclick="editUser('USR-003')">Edit</button>
+                    <button class="btn btn-outline btn-sm"
+                      style="color: #EF4444; border-color: #FCA5A5;">Nonaktifkan</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="font-medium">PT Samudera Lines</td>
+                <td class="text-sm text-slate-600">info@samudralines.com</td>
+                <td><span class="badge" style="background: #E0E7FF; color: #4F46E5;">Agen</span></td>
+                <td><span class="badge badge-success">Aktif</span></td>
+                <td class="text-sm text-slate-600">Hari ini, 09:30</td>
+                <td>
+                  <div class="flex gap-2">
+                    <button class="btn btn-outline btn-sm" onclick="editUser('USR-002')">Edit</button>
+                    <button class="btn btn-outline btn-sm"
+                      style="color: #EF4444; border-color: #FCA5A5;">Nonaktifkan</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add User Modal -->
+  <div id="addUserModal" class="modal-overlay hidden">
+    <div class="modal" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3>Tambah Pengguna Baru</h3>
+        <button data-modal-close="addUserModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap</label>
+          <input type="text" class="form-input" placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="email@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <select class="form-input">
+            <option value="">Pilih Role</option>
+            <option>Manager</option>
+            <option>Admin</option>
+            <option>Dispatcher</option>
+            <option>Operator</option>
+            <option>Kapten</option>
+            <option>Agen</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="Masukkan password">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="addUserModal">Batal</button>
+        <button class="btn btn-primary" onclick="addUser()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function editUser(id) {
+      components.showToast('Membuka form edit pengguna...', 'success');
+    }
+
+    function addUser() {
+      components.showToast('Pengguna berhasil ditambahkan!', 'success');
+      components.hideModal('addUserModal');
+    }
+  </script>
+</body>
+
+</html>

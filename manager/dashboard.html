@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - TBS Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Dashboard Manager</h1>
+
+      <!-- Welcome Banner -->
+      <div class="card mb-6 bg-gradient-to-r from-violet-600 to-purple-600 text-white">
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="text-2xl font-bold mb-2">Selamat Datang, Manager! 🏢</h2>
+            <p class="text-violet-100" id="currentDateTime"></p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-violet-200">Helicopter View</p>
+            <p class="text-lg font-semibold">Semua Statistik Real-time</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overview Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Total Permohonan -->
+        <div class="stat-card" style="border-left-color: #8B5CF6;">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="text-sm text-slate-500 font-medium">Total Permohonan</p>
+              <h3 class="text-3xl font-bold text-slate-800 mt-1">156</h3>
+            </div>
+            <div class="p-3 bg-violet-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-violet-500" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+          </div>
+          <div class="flex gap-4 text-xs">
+            <span class="text-amber-600 font-medium">12 Menunggu</span>
+            <span class="text-green-600 font-medium">144 Selesai</span>
+          </div>
+        </div>
+
+        <!-- Total SDM Pandu -->
+        <div class="stat-card" style="border-left-color: #0EA5E9;">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="text-sm text-slate-500 font-medium">SDM Pandu</p>
+              <h3 class="text-3xl font-bold text-slate-800 mt-1">8</h3>
+            </div>
+            <div class="p-3 bg-sky-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-sky-500" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+          </div>
+          <div class="flex gap-4 text-xs">
+            <span class="text-green-600 font-medium">6 Aktif</span>
+            <span class="text-amber-600 font-medium">1 Cuti</span>
+            <span class="text-slate-500 font-medium">1 Ditugaskan</span>
+          </div>
+        </div>
+
+        <!-- Total Aset Kapal -->
+        <div class="stat-card" style="border-left-color: #14B8A6;">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="text-sm text-slate-500 font-medium">Aset Kapal</p>
+              <h3 class="text-3xl font-bold text-slate-800 mt-1">5</h3>
+            </div>
+            <div class="p-3 bg-teal-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-teal-500" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+            </div>
+          </div>
+          <div class="flex gap-4 text-xs">
+            <span class="text-green-600 font-medium">3 Available</span>
+            <span class="text-sky-600 font-medium">1 In Use</span>
+            <span class="text-amber-600 font-medium">1 Maintenance</span>
+          </div>
+        </div>
+
+        <!-- Pendapatan Bulanan -->
+        <div class="stat-card" style="border-left-color: #10B981;">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="text-sm text-slate-500 font-medium">Pendapatan Bulan Ini</p>
+              <h3 class="text-2xl font-bold text-slate-800 mt-1">Rp 1.25 M</h3>
+            </div>
+            <div class="p-3 bg-green-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-green-500" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+          <div class="text-xs text-green-600 font-medium">↗ +18% dari bulan lalu</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Trend Permohonan -->
+        <div class="lg:col-span-2 card">
+          <h3 class="text-lg font-bold text-slate-800 mb-4">Trend Permohonan (30 Hari Terakhir)</h3>
+          <canvas id="trendChart" height="100"></canvas>
+        </div>
+
+        <!-- Distribusi Layanan -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-4">Distribusi Jenis Layanan</h3>
+          <canvas id="serviceChart" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Second Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Resource Utilization -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-4">Utilisasi Resource</h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="font-medium text-slate-700">Tugboat</span>
+                <span class="text-slate-500">2 / 3 terpakai</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-3">
+                <div class="bg-teal-500 h-3 rounded-full" style="width: 66%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="font-medium text-slate-700">Speedboat</span>
+                <span class="text-slate-500">1 / 2 terpakai</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-3">
+                <div class="bg-sky-500 h-3 rounded-full" style="width: 50%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="font-medium text-slate-700">Kapten Pandu</span>
+                <span class="text-slate-500">4 / 8 on-duty</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-3">
+                <div class="bg-violet-500 h-3 rounded-full" style="width: 50%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-6 border-t">
+            <h4 class="text-sm font-bold text-slate-700 mb-3">Ringkasan Pengguna Sistem</h4>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Total Agen Terdaftar</span>
+                <span class="font-semibold text-slate-800">24</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Agen Aktif Bulan Ini</span>
+                <span class="font-semibold text-slate-800">18</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Total Operator</span>
+                <span class="font-semibold text-slate-800">5</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Total Dispatcher</span>
+                <span class="font-semibold text-slate-800">3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pendapatan per Jenis Layanan -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-4">Pendapatan per Layanan</h3>
+          <canvas id="revenueChart" height="200"></canvas>
+          <div class="mt-4 pt-4 border-t">
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Total Pendapatan YTD</span>
+                <span class="font-bold text-slate-800">Rp 15.8 M</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Invoice Outstanding</span>
+                <span class="font-bold text-red-600">Rp 2.1 M</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Rata-rata Invoice / Bulan</span>
+                <span class="font-bold text-slate-800">Rp 1.3 M</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-bold text-slate-800">Aktivitas Terbaru Seluruh Sistem</h3>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Kegiatan</th>
+                <th>Kapal</th>
+                <th>Role</th>
+                <th>User</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-slate-600">14:30</td>
+                <td>Pemanduan Inbound</td>
+                <td class="font-medium">MV Ocean Glory</td>
+                <td><span class="badge badge-info">Operator</span></td>
+                <td>Op. Siti Rahayu</td>
+                <td><span class="badge badge-info">Sedang Berjalan</span></td>
+              </tr>
+              <tr>
+                <td class="text-slate-600">13:15</td>
+                <td>Penjadwalan Outbound</td>
+                <td class="font-medium">MV Pacific Star</td>
+                <td><span class="badge badge-warning">Dispatcher</span></td>
+                <td>Disp. Hendra</td>
+                <td><span class="badge badge-success">Terjadwal</span></td>
+              </tr>
+              <tr>
+                <td class="text-slate-600">12:00</td>
+                <td>Invoice Dibuat</td>
+                <td class="font-medium">MV Eastern Wind</td>
+                <td><span class="badge badge-secondary">Admin</span></td>
+                <td>Admin TBS</td>
+                <td><span class="badge badge-warning">Belum Dibayar</span></td>
+              </tr>
+              <tr>
+                <td class="text-slate-600">11:00</td>
+                <td>Permohonan Baru</td>
+                <td class="font-medium">MV Global Trader</td>
+                <td><span class="badge badge-info">Agen</span></td>
+                <td>PT Samudera Lines</td>
+                <td><span class="badge badge-warning">Menunggu Verifikasi</span></td>
+              </tr>
+              <tr>
+                <td class="text-slate-600">09:30</td>
+                <td>Pembayaran Diterima</td>
+                <td class="font-medium">MV Sea Dragon</td>
+                <td><span class="badge badge-secondary">Admin</span></td>
+                <td>Admin TBS</td>
+                <td><span class="badge badge-success">Lunas</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Update date/time
+    function updateDateTime() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+      document.getElementById('currentDateTime').textContent = now.toLocaleDateString('id-ID', options);
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 60000);
+
+    // Trend Chart
+    const trendCtx = document.getElementById('trendChart').getContext('2d');
+    new Chart(trendCtx, {
+      type: 'line',
+      data: {
+        labels: ['1', '3', '5', '7', '9', '11', '13', '15', '17', '19', '21', '23', '25', '27'],
+        datasets: [{
+          label: 'Permohonan',
+          data: [5, 8, 12, 7, 10, 14, 9, 11, 15, 13, 8, 16, 12, 10],
+          borderColor: '#8B5CF6',
+          backgroundColor: 'rgba(139, 92, 246, 0.1)',
+          tension: 0.4,
+          fill: true
+        }, {
+          label: 'Selesai',
+          data: [4, 7, 10, 6, 9, 12, 8, 10, 13, 11, 7, 14, 11, 9],
+          borderColor: '#10B981',
+          backgroundColor: 'rgba(16, 185, 129, 0.1)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: { legend: { position: 'top' } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 5 } } }
+      }
+    });
+
+    // Service Distribution Chart
+    const serviceCtx = document.getElementById('serviceChart').getContext('2d');
+    new Chart(serviceCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Pemanduan', 'Penundaan', 'Pemanduan + Penundaan', 'Shifting'],
+        datasets: [{
+          data: [45, 20, 25, 10],
+          backgroundColor: ['#8B5CF6', '#0EA5E9', '#14B8A6', '#F59E0B']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+      }
+    });
+
+    // Revenue Chart
+    const revCtx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(revCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei'],
+        datasets: [{
+          label: 'Pendapatan (Juta Rp)',
+          data: [980, 1250, 1100, 1350, 1180],
+          backgroundColor: ['#8B5CF6', '#0EA5E9', '#14B8A6', '#F59E0B', '#10B981']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  </script>
+</body>
+
+</html>

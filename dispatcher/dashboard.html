@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - TBS Dispatcher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Dashboard Dispatcher</h1>
+
+      <!-- Welcome -->
+      <div class="card mb-6 bg-gradient-to-r from-amber-500 to-orange-500 text-white">
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="text-2xl font-bold mb-2">Dashboard Dispatcher 📋</h2>
+            <p class="text-amber-50" id="currentDateTime"></p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-amber-100">Jadwal Hari Ini</p>
+            <p class="text-4xl font-bold">5</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+        <div class="stat-card" style="border-left-color: #F59E0B;">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="text-sm text-slate-500 font-medium">Menunggu Dijadwalkan</p>
+              <h3 class="text-3xl font-bold text-slate-800 mt-1">3</h3>
+            </div>
+            <div class="p-3 bg-amber-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-500" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+          <p class="text-xs text-amber-600 font-medium">Perlu segera dijadwalkan</p>
+        </div>
+        <div class="stat-card" style="border-left-color: #0EA5E9;">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="text-sm text-slate-500 font-medium">Terjadwal Hari Ini</p>
+              <h3 class="text-3xl font-bold text-slate-800 mt-1">5</h3>
+            </div>
+            <div class="p-3 bg-sky-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-sky-500" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+          </div>
+          <p class="text-xs text-sky-600 font-medium">2 sedang berjalan</p>
+        </div>
+        <div class="stat-card" style="border-left-color: #14B8A6;">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="text-sm text-slate-500 font-medium">SDM Pandu Tersedia</p>
+              <h3 class="text-3xl font-bold text-slate-800 mt-1">3 / 4</h3>
+            </div>
+            <div class="p-3 bg-teal-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-teal-500" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+          </div>
+          <p class="text-xs text-teal-600 font-medium">1 sedang bertugas</p>
+        </div>
+        <div class="stat-card" style="border-left-color: #10B981;">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <p class="text-sm text-slate-500 font-medium">Kapal Tersedia</p>
+              <h3 class="text-3xl font-bold text-slate-800 mt-1">3 / 5</h3>
+            </div>
+            <div class="p-3 bg-green-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-green-500" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+            </div>
+          </div>
+          <p class="text-xs text-green-600 font-medium">1 in use, 1 maintenance</p>
+        </div>
+      </div>
+
+      <!-- Jadwal Hari Ini -->
+      <div class="card mb-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-bold text-slate-800">Jadwal Operasi Hari Ini</h3>
+          <a href="penjadwalan.html" class="text-sm text-amber-600 hover:text-amber-700 font-medium">Kelola Jadwal →</a>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Kapal</th>
+                <th>Jenis Layanan</th>
+                <th>Kapten Pandu</th>
+                <th>Tugboat</th>
+                <th>Speedboat</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-medium">07:00</td>
+                <td class="font-medium">MV Sea Dragon</td>
+                <td>Pemanduan Inbound</td>
+                <td>Kpt. Budi Santoso</td>
+                <td>-</td>
+                <td>SB Cepat 1</td>
+                <td><span class="badge badge-success">Selesai</span></td>
+              </tr>
+              <tr>
+                <td class="font-medium">09:30</td>
+                <td class="font-medium">MV Golden Star</td>
+                <td>Shifting</td>
+                <td>Kpt. Rudi Hartono</td>
+                <td>TB Samudra 1</td>
+                <td>SB Cepat 1</td>
+                <td><span class="badge badge-success">Selesai</span></td>
+              </tr>
+              <tr style="background: #EFF6FF;">
+                <td class="font-medium text-sky-700">14:00</td>
+                <td class="font-medium text-sky-700">MV Ocean Glory</td>
+                <td>Pemanduan + Penundaan</td>
+                <td>Kpt. Budi Santoso</td>
+                <td>TB Samudra 2</td>
+                <td>SB Cepat 1</td>
+                <td><span class="badge badge-info">Sedang Berjalan</span></td>
+              </tr>
+              <tr>
+                <td class="font-medium">16:30</td>
+                <td class="font-medium">MV Pacific Star</td>
+                <td>Pemanduan Outbound</td>
+                <td>Kpt. Agus Wijaya</td>
+                <td>-</td>
+                <td>-</td>
+                <td><span class="badge badge-warning">Menunggu</span></td>
+              </tr>
+              <tr>
+                <td class="font-medium">18:00</td>
+                <td class="font-medium">MV Eastern Wind</td>
+                <td>Pemanduan + Penundaan</td>
+                <td>Kpt. Rudi Hartono</td>
+                <td>TB Nusantara 1</td>
+                <td>-</td>
+                <td><span class="badge badge-warning">Menunggu</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Grafik Jadwal Mingguan -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-4">Jadwal Minggu Ini</h3>
+          <canvas id="weeklyChart" height="180"></canvas>
+        </div>
+
+        <!-- Quick Resource Panel -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-4">Status Resource Terkini</h3>
+          <div class="space-y-3">
+            <div class="p-3 bg-green-50 rounded-lg flex justify-between items-center">
+              <div>
+                <p class="font-medium text-slate-800">Kpt. Agus Wijaya</p>
+                <p class="text-xs text-green-600">✅ Tersedia</p>
+              </div>
+              <span class="badge badge-success">Free</span>
+            </div>
+            <div class="p-3 bg-sky-50 rounded-lg flex justify-between items-center">
+              <div>
+                <p class="font-medium text-slate-800">Kpt. Budi Santoso</p>
+                <p class="text-xs text-sky-600">🚢 MV Ocean Glory - Inbound</p>
+              </div>
+              <span class="badge badge-info">On Duty</span>
+            </div>
+            <div class="p-3 bg-amber-50 rounded-lg flex justify-between items-center">
+              <div>
+                <p class="font-medium text-slate-800">Kpt. Eko Prasetyo</p>
+                <p class="text-xs text-amber-600">📅 Cuti s/d 15 Feb</p>
+              </div>
+              <span class="badge badge-warning">Cuti</span>
+            </div>
+            <div class="p-3 bg-green-50 rounded-lg flex justify-between items-center">
+              <div>
+                <p class="font-medium text-slate-800">Kpt. Rudi Hartono</p>
+                <p class="text-xs text-green-600">✅ Tersedia</p>
+              </div>
+              <span class="badge badge-success">Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Date/time
+    function updateDateTime() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+      document.getElementById('currentDateTime').textContent = now.toLocaleDateString('id-ID', options);
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 60000);
+
+    // Weekly chart
+    const ctx = document.getElementById('weeklyChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+        datasets: [{
+          label: 'Jadwal',
+          data: [4, 6, 5, 3, 5, 2, 1],
+          backgroundColor: '#F59E0B',
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 2 } } }
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcement - TBS Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Announcement</h1>
+
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-800">Broadcast Announcement</h2>
+          <p class="text-slate-500 text-sm mt-1">Buat pengumuman yang tampil saat login dan di dashboard semua role</p>
+        </div>
+        <button class="btn btn-primary" onclick="components.showModal('createAnnouncementModal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Buat Announcement
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="card border-l-4 border-violet-500">
+          <p class="text-sm text-slate-500">Total Announcement</p>
+          <p class="text-2xl font-bold text-slate-800">5</p>
+        </div>
+        <div class="card border-l-4 border-green-500">
+          <p class="text-sm text-slate-500">Aktif</p>
+          <p class="text-2xl font-bold text-green-600">2</p>
+        </div>
+        <div class="card border-l-4 border-slate-400">
+          <p class="text-sm text-slate-500">Kedaluwarsa</p>
+          <p class="text-2xl font-bold text-slate-500">3</p>
+        </div>
+      </div>
+
+      <!-- Active Announcements -->
+      <div class="card mb-6">
+        <h3 class="text-lg font-bold text-slate-800 mb-4">📢 Announcement Aktif</h3>
+        <div class="space-y-4">
+          <div class="border-2 border-violet-200 rounded-lg p-4 bg-violet-50">
+            <div class="flex justify-between items-start mb-2">
+              <div class="flex items-center gap-2">
+                <span class="badge" style="background: #EDE9FE; color: #7C3AED;">Penting</span>
+                <h4 class="font-bold text-slate-800">Jadwal Maintenance Rutin Tugboat</h4>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn btn-outline btn-sm" onclick="editAnnouncement('ANN-001')">Edit</button>
+                <button class="btn btn-outline btn-sm" style="color: #EF4444; border-color: #FCA5A5;"
+                  onclick="deactivateAnnouncement('ANN-001')">Nonaktifkan</button>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 mb-3">Mulai tanggal 15 Maret 2024, TB Samudra 1 akan menjalani maintenance
+              rutin selama 2 minggu. Seluruh operasi yang membutuhkan Heavy Duty tugboat akan dialihkan ke TB Samudra 2
+              dan TB Nusantara 1.</p>
+            <div class="flex gap-4 text-xs text-slate-500">
+              <span>📅 Mulai: 10 Feb 2024</span>
+              <span>⏰ Berakhir: 15 Mar 2024</span>
+              <span>👥 Target: Semua Role</span>
+              <span>👁 Dilihat: 32 user</span>
+            </div>
+          </div>
+
+          <div class="border-2 border-sky-200 rounded-lg p-4 bg-sky-50">
+            <div class="flex justify-between items-start mb-2">
+              <div class="flex items-center gap-2">
+                <span class="badge badge-info">Info</span>
+                <h4 class="font-bold text-slate-800">Update Tarif Layanan 2024</h4>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn btn-outline btn-sm" onclick="editAnnouncement('ANN-002')">Edit</button>
+                <button class="btn btn-outline btn-sm" style="color: #EF4444; border-color: #FCA5A5;"
+                  onclick="deactivateAnnouncement('ANN-002')">Nonaktifkan</button>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 mb-3">Tarif layanan pemanduan dan penundaan telah diperbarui sesuai SK
+              Direktur No. 005/TBS/2024. Tarif baru berlaku efektif mulai 1 Maret 2024.</p>
+            <div class="flex gap-4 text-xs text-slate-500">
+              <span>📅 Mulai: 08 Feb 2024</span>
+              <span>⏰ Berakhir: 01 Mar 2024</span>
+              <span>👥 Target: Admin, Agen</span>
+              <span>👁 Dilihat: 18 user</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past Announcements -->
+      <div class="card">
+        <h3 class="text-lg font-bold text-slate-800 mb-4">📋 Riwayat Announcement</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Judul</th>
+                <th>Prioritas</th>
+                <th>Target</th>
+                <th>Dilihat</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-sm text-slate-600">01 Feb 2024</td>
+                <td class="font-medium">Selamat Tahun Baru 2024</td>
+                <td><span class="badge badge-info">Info</span></td>
+                <td class="text-sm">Semua Role</td>
+                <td class="text-sm">45 user</td>
+                <td><span class="badge badge-secondary">Kedaluwarsa</span></td>
+              </tr>
+              <tr>
+                <td class="text-sm text-slate-600">15 Jan 2024</td>
+                <td class="font-medium">Perubahan Jam Operasional</td>
+                <td><span class="badge badge-warning">Penting</span></td>
+                <td class="text-sm">Operator, Kapten</td>
+                <td class="text-sm">12 user</td>
+                <td><span class="badge badge-secondary">Kedaluwarsa</span></td>
+              </tr>
+              <tr>
+                <td class="text-sm text-slate-600">05 Jan 2024</td>
+                <td class="font-medium">Sistem Maintenance 12 Januari</td>
+                <td><span class="badge" style="background: #FEE2E2; color: #DC2626;">Urgent</span></td>
+                <td class="text-sm">Semua Role</td>
+                <td class="text-sm">50 user</td>
+                <td><span class="badge badge-secondary">Kedaluwarsa</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Announcement Modal -->
+  <div id="createAnnouncementModal" class="modal-overlay hidden">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3>Buat Announcement Baru</h3>
+        <button data-modal-close="createAnnouncementModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Judul Announcement</label>
+          <input type="text" class="form-input" placeholder="Masukkan judul pengumuman">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Isi Pengumuman</label>
+          <textarea class="form-input" rows="4" placeholder="Tulis isi pengumuman yang akan ditampilkan..."></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="form-group">
+            <label class="form-label">Tanggal Mulai</label>
+            <input type="date" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tanggal Berakhir</label>
+            <input type="date" class="form-input">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Prioritas</label>
+          <select class="form-input">
+            <option>Info</option>
+            <option>Penting</option>
+            <option>Urgent</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target Role</label>
+          <div class="flex flex-wrap gap-3 mt-2">
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" checked class="w-4 h-4"> Semua</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="w-4 h-4"> Manager</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="w-4 h-4"> Admin</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="w-4 h-4"> Dispatcher</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="w-4 h-4"> Operator</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="w-4 h-4"> Kapten</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="w-4 h-4"> Agen</label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close="createAnnouncementModal">Batal</button>
+        <button class="btn btn-primary" onclick="createAnnouncement()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+          </svg>
+          Broadcast
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function editAnnouncement(id) {
+      components.showToast('Membuka form edit announcement...', 'success');
+    }
+    function deactivateAnnouncement(id) {
+      app.confirm('Nonaktifkan announcement ini?', () => {
+        components.showToast('Announcement dinonaktifkan!', 'success');
+      });
+    }
+    function createAnnouncement() {
+      components.showToast('Announcement berhasil di-broadcast! 📢', 'success');
+      components.hideModal('createAnnouncementModal');
+    }
+  </script>
+</body>
+
+</html>

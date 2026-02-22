@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Tugas - TBS Operator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Detail Tugas</h1>
+
+      <div class="max-w-3xl mx-auto">
+        <a href="dashboard.html"
+          class="text-sm text-sky-600 hover:text-sky-700 font-medium mb-4 inline-flex items-center gap-1">
+          ← Kembali ke Dashboard
+        </a>
+
+        <div class="card mb-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h2 class="text-2xl font-bold text-slate-800">MV Ocean Glory</h2>
+              <p class="text-slate-500">TSK-2024-001</p>
+            </div>
+            <span class="badge badge-info">In Progress</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 text-sm mb-6">
+            <div>
+              <p class="text-slate-500">Jenis Layanan</p>
+              <p class="font-medium">Pemanduan + Penundaan</p>
+            </div>
+            <div>
+              <p class="text-slate-500">Tipe Gerakan</p>
+              <p class="font-medium">Inbound</p>
+            </div>
+            <div>
+              <p class="text-slate-500">GT Kapal</p>
+              <p class="font-medium">45,000</p>
+            </div>
+            <div>
+              <p class="text-slate-500">Jadwal</p>
+              <p class="font-medium">07 Feb 2024, 14:00</p>
+            </div>
+          </div>
+
+          <!-- Kapten Pandu Info -->
+          <div class="bg-sky-50 rounded-lg p-4 mb-6">
+            <h4 class="font-bold text-sky-800 mb-2">👨‍✈️ Kapten Pandu yang Bertugas</h4>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <p class="text-slate-500">Nama</p>
+                <p class="font-medium text-slate-800">Kpt. Budi Santoso</p>
+              </div>
+              <div>
+                <p class="text-slate-500">Sertifikasi</p>
+                <p class="font-medium text-slate-800">Pandu Tingkat 1 • Senior</p>
+              </div>
+              <div>
+                <p class="text-slate-500">Kontak</p>
+                <p class="font-medium text-slate-800">081234567890</p>
+              </div>
+              <div>
+                <p class="text-slate-500">NIP</p>
+                <p class="font-medium text-slate-800">198501012010011001</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resource Assignment -->
+          <div class="bg-teal-50 rounded-lg p-4 mb-6">
+            <h4 class="font-bold text-teal-800 mb-2">🚢 Resource yang Di-assign</h4>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <p class="text-slate-500">Tugboat</p>
+                <p class="font-medium text-slate-800">TB Samudra 2 (2,800 HP)</p>
+              </div>
+              <div>
+                <p class="text-slate-500">Speedboat</p>
+                <p class="font-medium text-slate-800">SB Cepat 1</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <h4 class="font-bold text-slate-800 mb-3">📋 Timeline Operasi</h4>
+          <div class="space-y-3 mb-6">
+            <div class="flex gap-3 items-start">
+              <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+              <div>
+                <p class="font-medium text-sm">Operasi Dimulai</p>
+                <p class="text-xs text-slate-500">07 Feb 2024, 14:00 — Operator: Siti Rahayu</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-2 h-2 bg-sky-500 rounded-full mt-2 flex-shrink-0 animate-pulse"></div>
+              <div>
+                <p class="font-medium text-sm text-sky-600">Sedang Berjalan</p>
+                <p class="text-xs text-slate-500">Pemanduan menuju dermaga...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button class="btn btn-primary flex-1" style="background: #10B981;"
+              onclick="window.location.href='complete.html?id=TSK-2024-001'">
+              Selesaikan & Input Log
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

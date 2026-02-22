@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Aset Kapal - TBS Dispatcher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body>
+  <div class="main-content">
+    <div class="content-wrapper">
+      <h1 data-page-title style="display: none;">Daftar Aset Kapal</h1>
+
+      <!-- Header -->
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-800">Daftar Aset Kapal</h2>
+        <p class="text-slate-500 text-sm mt-1">Lihat status dan assignment aset kapal saat ini (readonly)</p>
+      </div>
+
+      <!-- Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div class="card border-l-4 border-green-500">
+          <p class="text-sm text-slate-500">Available</p>
+          <p class="text-2xl font-bold text-green-600">3</p>
+        </div>
+        <div class="card border-l-4 border-sky-500">
+          <p class="text-sm text-slate-500">In Use</p>
+          <p class="text-2xl font-bold text-sky-600">1</p>
+        </div>
+        <div class="card border-l-4 border-amber-500">
+          <p class="text-sm text-slate-500">Maintenance</p>
+          <p class="text-2xl font-bold text-amber-600">1</p>
+        </div>
+        <div class="card border-l-4 border-slate-400">
+          <p class="text-sm text-slate-500">Total Armada</p>
+          <p class="text-2xl font-bold text-slate-800">5</p>
+        </div>
+      </div>
+
+      <!-- Tugboat -->
+      <div class="card mb-6">
+        <h3 class="text-lg font-bold text-slate-800 mb-4">🚢 Tugboat</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="border rounded-lg p-4 border-l-4 border-green-500">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="font-bold text-slate-800">TB Samudra 1</h4>
+              <span class="badge badge-success">Available</span>
+            </div>
+            <div class="text-sm text-slate-600 space-y-1">
+              <p><span class="font-medium">Daya:</span> 3,200 HP • Heavy Duty</p>
+              <p><span class="font-medium">Maintenance:</span> 15 Mar 2024</p>
+              <p class="text-green-600 font-medium">✅ Siap digunakan</p>
+            </div>
+          </div>
+          <div class="border rounded-lg p-4 border-l-4 border-sky-500">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="font-bold text-slate-800">TB Samudra 2</h4>
+              <span class="badge badge-info">In Use</span>
+            </div>
+            <div class="text-sm text-slate-600 space-y-1">
+              <p><span class="font-medium">Daya:</span> 2,800 HP • Heavy Duty</p>
+              <p><span class="font-medium">Maintenance:</span> 20 Apr 2024</p>
+              <p class="text-sky-600 font-medium">📍 MV Ocean Glory - Pemanduan Inbound (14:00)</p>
+            </div>
+          </div>
+          <div class="border rounded-lg p-4 border-l-4 border-green-500">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="font-bold text-slate-800">TB Nusantara 1</h4>
+              <span class="badge badge-success">Available</span>
+            </div>
+            <div class="text-sm text-slate-600 space-y-1">
+              <p><span class="font-medium">Daya:</span> 2,500 HP • Medium</p>
+              <p><span class="font-medium">Maintenance:</span> 28 Feb 2024</p>
+              <p class="text-green-600 font-medium">✅ Siap digunakan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speedboat -->
+      <div class="card">
+        <h3 class="text-lg font-bold text-slate-800 mb-4">🚤 Speedboat</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="border rounded-lg p-4 border-l-4 border-green-500">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="font-bold text-slate-800">SB Cepat 1</h4>
+              <span class="badge badge-success">Available</span>
+            </div>
+            <div class="text-sm text-slate-600 space-y-1">
+              <p><span class="font-medium">Daya:</span> 450 HP • 8 Persons</p>
+              <p><span class="font-medium">Maintenance:</span> 01 Mar 2024</p>
+              <p class="text-green-600 font-medium">✅ Siap digunakan</p>
+            </div>
+          </div>
+          <div class="border rounded-lg p-4 border-l-4 border-amber-500">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="font-bold text-slate-800">SB Cepat 2</h4>
+              <span class="badge badge-warning">Maintenance</span>
+            </div>
+            <div class="text-sm text-slate-600 space-y-1">
+              <p><span class="font-medium">Daya:</span> 450 HP • 8 Persons</p>
+              <p><span class="font-medium">Maintenance:</span> 10 Feb 2024</p>
+              <p class="text-amber-600 font-medium">🔧 Sedang dalam perbaikan mesin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>
